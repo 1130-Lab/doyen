@@ -36,4 +36,7 @@
   <ItemGroup>
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />
   </ItemGroup>
+  <ItemGroup Condition="'$(IbkrApiProject)' == ''">
+    <Compile Remove="IBKRTest.cs;CrossClient.cs" />
+  </ItemGroup>
 </Project>

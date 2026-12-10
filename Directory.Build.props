@@ -3,4 +3,5 @@
     <!-- Only download runtime packs the projects actually use (keeps packages/ small). -->
     <DisableTransitiveFrameworkReferenceDownloads>true</DisableTransitiveFrameworkReferenceDownloads>
   </PropertyGroup>
+  <!-- IB's TWS API is not redistributed here. Set IbkrApiProject (env var or -p:) to its CSharpAPI.csproj to build the IBKR integration (used by CrossExchange.Stocks, SimpleSpreadTrader, CrossExchange.Test). See docs/ibkr.md. -->
 </Project>

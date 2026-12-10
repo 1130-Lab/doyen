@@ -15,6 +15,14 @@
     </Content>
   </ItemGroup>
 
+  <!-- Needs the IB TWS API; builds as an empty library without it. See docs/ibkr.md. -->
+  <PropertyGroup Condition="'$(IbkrApiProject)' == ''">
+    <OutputType>Library</OutputType>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IbkrApiProject)' == ''">
+    <Compile Remove="**\*.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\CrossExchange.Stocks\CrossExchange.Stocks.csproj" />
   </ItemGroup>
