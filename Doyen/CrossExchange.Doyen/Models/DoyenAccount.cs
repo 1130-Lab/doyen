@@ -72,7 +72,7 @@ namespace CrossExchange.Doyen.Models
             TimeSalesEnabled = other.TimeSalesEnabled;
             ChartingEnabled = other.ChartingEnabled;
             TradingEnabled = other.TradingEnabled;
-            // Do not copy ExchangeClient reference
+            // ExchangeClient reference is intentionally left unset (not shared between instances)
         }
     }
 }
