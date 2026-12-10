@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyVersion></AssemblyVersion>
+    <Version>10.0.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" />
+    <PackageReference Include="Grpc.AspNetCore.Server" />
+    <PackageReference Include="Grpc.Net.Client" />
+    <PackageReference Include="Grpc.Tools">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="common.proto" ProtoCompile="True" />
+    <Protobuf Include="algos.proto" ProtoCompile="True" />
+    <Protobuf Include="charts.proto" ProtoCompile="True" />
+  </ItemGroup>
+
+  <Target Name="CompilePythonProto" AfterTargets="Build" Condition="'$(OS)' == 'Windows_NT'">
+    <Exec Command="python compile_proto.py" />
+  </Target>
+</Project>

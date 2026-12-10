@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:pgc="clr-namespace:Avalonia.PropertyGrid.Controls;assembly=Avalonia.PropertyGrid"
+			 xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+			 xmlns:vc="clr-namespace:CrossExchange.Doyen.Views"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.HotKeysEditorView"
+			 x:DataType="vm:HotKeysEditorViewModel">
+	<UserControl.DataContext>
+		<vm:HotKeysEditorViewModel/>
+	</UserControl.DataContext>
+	<ScrollViewer>
+		<StackPanel>
+			<DockPanel>
+				<Label VerticalAlignment="Center" FontWeight="Bold">Hotkey Settings</Label>
+			</DockPanel>
+			<StackPanel>
+				<Expander Header="Global">
+					<StackPanel Name="stack_GlobalHotkeys">
+					</StackPanel>
+				</Expander>
+				<Expander Header="Account">
+					<StackPanel Name="stack_AccountHotkeys">
+					</StackPanel>
+				</Expander>
+				<Expander Header="Trader">
+					<StackPanel Name="stack_TraderHotkeys">
+					</StackPanel>
+				</Expander>
+			</StackPanel>
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>

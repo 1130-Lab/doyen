@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "CrossExchange.Doyen.Desktop": {
+      "commandName": "Project",
+      "commandLineArgs": "--dump-checksum --updated --with-login <USERNAME> <PASSWORD>"
+    },
+    "Profile 1": {
+      "commandName": "Project"
+    }
+  }
+}

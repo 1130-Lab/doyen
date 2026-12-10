@@ -1,0 +1,42 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:CrossExchange.Doyen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.TradeHistoryView"
+             x:DataType="vm:TradeHistoryViewModel">
+    <UserControl.DataContext>
+        <vm:TradeHistoryViewModel />
+    </UserControl.DataContext>
+    <Grid Name="grid_VisibleContent">
+        <DockPanel Name="TradeHistoryGridStackPanel">
+            <!-- Status bar: trade count + load-more button -->
+            <DockPanel DockPanel.Dock="Bottom" Margin="4,2">
+                <Button DockPanel.Dock="Right"
+                        Content="Load More"
+                        Command="{Binding LoadMoreTradesCommand}"
+                        IsVisible="{Binding CanLoadMore}"
+                        Margin="4,0,0,0" />
+                <TextBlock Text="{Binding TradesShowingText}"
+                           VerticalAlignment="Center"
+                           FontSize="{Binding SmallFontSize}" />
+            </DockPanel>
+
+            <DataGrid Name="dg_TradeHistory" IsReadOnly="True" ItemsSource="{Binding TradesData}"
+                      CanUserReorderColumns="True" CanUserSortColumns="True" CanUserResizeColumns="True"
+                      AutoGenerateColumns="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Exchange"  Binding="{Binding Exchange}" />
+                    <DataGridTextColumn Header="Timestamp" Binding="{Binding Timestamp}" />
+                    <DataGridTextColumn Header="Symbol"    Binding="{Binding Symbol}" />
+                    <DataGridTextColumn Header="Price"     Binding="{Binding Price}" />
+                    <DataGridTextColumn Header="Size"      Binding="{Binding Size}" />
+                    <DataGridTextColumn Header="Side"      Binding="{Binding Side}" />
+                    <DataGridTextColumn Header="Notional"  Binding="{Binding Notional}" />
+                    <DataGridTextColumn Header="Order ID"  Binding="{Binding OrderId}" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</UserControl>

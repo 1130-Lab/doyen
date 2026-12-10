@@ -1,0 +1,75 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:pgc="clr-namespace:Avalonia.PropertyGrid.Controls;assembly=Avalonia.PropertyGrid"
+			 xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+			 xmlns:view="clr-namespace:CrossExchange.Doyen.Views;assembly=CrossExchange.Doyen"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.AccountEditorView"
+			 x:DataType="vm:AccountEditorViewModel">
+	<UserControl.DataContext>
+		<vm:AccountEditorViewModel/>
+	</UserControl.DataContext>
+	<StackPanel>
+		<DockPanel>
+			<Label VerticalAlignment="Center" FontWeight="Bold">Account Settings</Label>
+		</DockPanel>
+		<Grid>
+			<Grid.RowDefinitions>
+				<RowDefinition Height="*" />
+				<RowDefinition Height="*" />
+			</Grid.RowDefinitions>
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="140" />
+				<ColumnDefinition Width="Auto" />
+			</Grid.ColumnDefinitions>
+			<Border Grid.Column="0" Grid.RowSpan="2">
+				<StackPanel>
+					<ListBox ItemsSource="{Binding AccountList}" SelectedValue="{Binding SelectedAccount}" SelectionMode="AlwaysSelected" />
+				</StackPanel>
+			</Border>
+			<StackPanel Grid.Column="1" >
+				<StackPanel Orientation="Horizontal" Spacing="5">
+					<TextBox IsHitTestVisible="False" IsReadOnly="True" VerticalAlignment="Center" Height="36" Width="240" Text="{Binding AccountName}" Watermark="Account Name" />
+					<Button Height="36" Command="{Binding SaveAccountCommand}" IsEnabled="{Binding SettingsChanged}">Save</Button>
+					<view:DoyenLinkButton LinkText="Setup Guide" LinkUrl="{Binding AccountHelpUrl}" ToolTip.Tip="Open our guide on how to set up this exchange." />
+					<view:DoyenLinkButton LinkText="{Binding SelectedExchangeLogin}" LinkUrl="{Binding AccountWebsiteUrl}" ToolTip.Tip="Go to the login page for this exchange." />
+					<!--<Button Height="36" Command="{Binding CreateAccountCommand}">Create</Button>-->
+				</StackPanel>
+				<!--<StackPanel Orientation="Horizontal" Spacing="5">
+					<Button Height="36" Command="{Binding SaveAccountCommand}">Save</Button>
+					<Button Height="36" Command="{Binding RemoveAccountCommand}">Delete</Button>
+				</StackPanel>-->
+			</StackPanel>
+			<StackPanel Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left">
+				<StackPanel Orientation="Horizontal">
+					<Label VerticalAlignment="Center" Width="80">Exchange</Label>
+					<ComboBox IsHitTestVisible="False" Width="180" ItemsSource="{Binding Exchanges}" SelectedItem="{Binding SelectedExchange}" />
+				</StackPanel>
+				<Label>API Keys</Label>
+				<StackPanel Margin="10">
+					<StackPanel Orientation="Horizontal">
+						<Label VerticalAlignment="Center" Width="80">Public</Label>
+						<TextBox Width="240" RevealPassword="{Binding ShowPublicKey}" PasswordChar="*" Height="36" Watermark="Public Key" Text="{Binding PublicKey}" />
+						<Button Command="{Binding RevealPublicKeyCommand}" Height="36">Reveal</Button>
+					</StackPanel>
+					<StackPanel Orientation="Horizontal">
+						<Label VerticalAlignment="Center" Width="80">Private</Label>
+						<TextBox Width="240" RevealPassword="{Binding ShowPrivateKey}" PasswordChar="*" Height="36" Watermark="Private Key" Text="{Binding SecretKey}" />
+						<Button Command="{Binding RevealPrivateKeyCommand}" Height="36">Reveal</Button>
+					</StackPanel>
+				</StackPanel>
+				<Label>Data</Label>
+				<CheckBox Width="240" HorizontalAlignment="Left" Content="Enabled" IsChecked="{Binding IsExchangeEnabled}"/>
+				<WrapPanel MaxWidth="480" HorizontalAlignment="Left">
+					<CheckBox Width="240" Content="Symbols List" IsChecked="{Binding LoadExchangeSymbols}"/>
+					<CheckBox Width="240" Content="Order Book" IsChecked="{Binding IsOrderBookEnabled}"/>
+					<CheckBox Width="240" Content="Time and Sales" IsChecked="{Binding IsTimeSalesEnabled}"/>
+					<CheckBox Width="240" Content="Trading" IsChecked="{Binding IsTradingEnabled}"/>
+					<CheckBox Width="240" Content="Charting" IsChecked="{Binding IsChartingEnabled}"/>
+				</WrapPanel>
+			</StackPanel>
+		</Grid>
+	</StackPanel>
+</UserControl>

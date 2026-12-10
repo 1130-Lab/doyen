@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="380" d:DesignHeight="600"
+             x:Class="CrossExchange.Doyen.Views.BacktestListView"
+             x:DataType="vm:BacktestListViewModel">
+    <DockPanel>
+        <!-- Toolbar: exchange/symbol pickers + add button -->
+        <DockPanel DockPanel.Dock="Top" Margin="4,4,4,2">
+            <Button DockPanel.Dock="Right" BorderThickness="0"
+                    Command="{Binding AddBacktestCommand}"
+                    ToolTip.Tip="Add backtest">
+                <icon:MaterialIcon Width="{Binding SmallIconSize}" Kind="Plus" />
+            </Button>
+            <ComboBox DockPanel.Dock="Right" Margin="4,0,0,0" MinWidth="110"
+                      ItemsSource="{Binding AvailableSymbols}"
+                      SelectedValue="{Binding SelectedSymbol}"
+                      FontSize="{Binding NormalFontSize}" />
+            <ComboBox ItemsSource="{Binding AvailableExchanges}"
+                      SelectedValue="{Binding SelectedExchange}"
+                      FontSize="{Binding NormalFontSize}"
+                      Margin="4,0,0,0" />
+        </DockPanel>
+
+        <!-- Backtest list -->
+        <DataGrid Name="grid_Backtests"
+                  ItemsSource="{Binding Backtests}"
+                  IsReadOnly="True"
+                  CanUserSortColumns="True"
+                  CanUserReorderColumns="True"
+                  CanUserResizeColumns="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id"       Binding="{Binding Id}"       Width="70" />
+                <DataGridTextColumn Header="Name"     Binding="{Binding Name}"     Width="*" />
+                <DataGridTextColumn Header="Symbol"   Binding="{Binding Symbol}"   Width="90" />
+                <DataGridTextColumn Header="State"    Binding="{Binding State}"    Width="90" />
+                <DataGridTextColumn Header="Progress" Binding="{Binding Progress}" Width="70" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>

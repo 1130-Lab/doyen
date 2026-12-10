@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Title>Doyen.Interop plugin used in connecting the scripting engine within Doyen to associated script hosting servers.</Title>
+    <Version>9.0.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Doyen.gRPC\Doyen.gRPC.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="ScriptHosts.example.json">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

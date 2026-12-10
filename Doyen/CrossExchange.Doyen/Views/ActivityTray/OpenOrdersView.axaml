@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="using:CrossExchange.Doyen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.OpenOrdersView"
+			 x:DataType="vm:OpenOrdersViewModel">
+	<UserControl.DataContext>
+		<vm:OpenOrdersViewModel />
+	</UserControl.DataContext>
+	<ScrollViewer Name="grid_VisibleContent">
+		<DockPanel>
+			<StackPanel Orientation="Horizontal" DockPanel.Dock="Top">
+				<Button DockPanel.Dock="Left" Command="{Binding CancelAllOrdersCommand}" FontSize="{Binding NormalFontSize}">Cancel All</Button>
+				<Label FontSize="{Binding NormalFontSize}" VerticalAlignment="Center" Content="{Binding OrdersShowingText}"/>
+			</StackPanel>
+			<DockPanel Name="OpenOrdersGridStackPanel">
+				<DataGrid x:Name="dg_openOrdersDataGrid" IsReadOnly="True" ItemsSource="{Binding OpenOrdersData}" 
+						  CanUserReorderColumns="True" CanUserSortColumns="True" CanUserResizeColumns="True" AutoGenerateColumns="False">
+					<DataGrid.Columns>
+						<DataGridTextColumn Header="Exchange" Binding="{Binding Exchange}" />
+						<DataGridTextColumn Header="Opened" Binding="{Binding OrderTime}" />
+						<DataGridTextColumn Header="Updated" Binding="{Binding LastUpdateTime}" />
+						<DataGridTextColumn Header="Order ID" Binding="{Binding OrderId}" />
+						<DataGridTextColumn Header="Symbol" Binding="{Binding Symbol}" />
+						<DataGridTextColumn Header="Side" Binding="{Binding Side}" />
+						<DataGridTextColumn Header="Status" Binding="{Binding Status}" />
+						<DataGridTextColumn Header="Price" Binding="{Binding Price}" />
+						<DataGridTextColumn Header="Quantity" Binding="{Binding Size}" />
+						<DataGridTextColumn Header="Filled" Binding="{Binding Filled}" />
+						<DataGridTextColumn Header="Notional" Binding="{Binding Value}" />
+						<DataGridTemplateColumn Header="Cancel">
+							<DataGridTemplateColumn.CellTemplate>
+								<DataTemplate>
+									<Button VerticalAlignment="Center" HorizontalAlignment="Center" MaxHeight="36" Content="Cancel" Command="{Binding #dg_openOrdersDataGrid.((vm:OpenOrdersViewModel)DataContext).CancelOrderCommand}" CommandParameter="{Binding}" />
+								</DataTemplate>
+							</DataGridTemplateColumn.CellTemplate>
+						</DataGridTemplateColumn>
+					</DataGrid.Columns>
+				</DataGrid>
+			</DockPanel>
+		</DockPanel>
+	</ScrollViewer>
+</UserControl>

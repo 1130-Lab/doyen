@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!--If you are willing to use Windows/MacOS native APIs you will need to create 3 projects.
+    One for Windows with net8.0-windows TFM, one for MacOS with net8.0-macos and one with net8.0 TFM for Linux.-->
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <Configurations>Debug;Release;DISABLE_NEWS;FREE;DEBUG_FREE</Configurations>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>Doyen</AssemblyName>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaXaml Remove="Styles\CompletionWindowStyles.axaml" />
+    <AvaloniaXaml Remove="Styles\GlassCardStyles.axaml" />
+    <AvaloniaXaml Remove="Styles\MaterialIconStyles.axaml" />
+    <AvaloniaXaml Remove="Styles\ShowMeTheXamlStyles.axaml" />
+    <AvaloniaXaml Remove="Styles\TextStyles.axaml" />
+    <AvaloniaXaml Remove="Styles\WrapPanelStyles.axaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="icon.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" />
+    <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
+    <PackageReference Include="Serilog" />
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(Configuration)' == 'Debug_ModuleLoadingEnabled'">
+    <Exec Command="del &quot;$(TargetDir)Coinbase.Net.dll&quot;" />
+    <Exec Command="del &quot;$(TargetDir)CrossExchange.Crypto.dll&quot;" />
+    <Exec Command="del &quot;$(TargetDir)CrossExchange.Models.dll&quot;" />
+    <Exec Command="del &quot;$(TargetDir)CryptoCom.Net.dll&quot;" />
+    <Exec Command="del &quot;$(TargetDir)CryptoExchange.Net.dll&quot;" />
+    <Exec Command="del &quot;$(TargetDir)ExchangeSharp.dll&quot;" />
+  </Target>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CrossExchange.Doyen\CrossExchange.Doyen.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Update="Doyen_Logo_R2_Blue_128px_icon.ico" Link="icon.ico" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:Class="CrossExchange.Doyen.Views.DoyenTabHeaderView">
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="120"/>
+			<ColumnDefinition Width="12"/>
+			<ColumnDefinition Width="12"/>
+		</Grid.ColumnDefinitions>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="16"/>
+			<RowDefinition Height="20"/>
+		</Grid.RowDefinitions>
+		<Button Padding="0" Name="TitleButton" MaxHeight="36" Height="36" Opacity="0.6" Grid.RowSpan="2" Grid.ColumnSpan="3" Grid.Row="0" BorderThickness="0" />
+		<Button Padding="0" Name="CloseButton" Opacity="0.6" BorderThickness="0" Grid.Row="0" Grid.Column="1">
+			<icon:MaterialIcon Kind="Close" Width="8" Height="8" VerticalAlignment="Bottom" HorizontalAlignment="Left"/>
+		</Button>
+		<Button Padding="0" Name="NewWindowButton" Opacity="0.6" BorderThickness="0" Grid.Row="0" Grid.Column="2">
+			<icon:MaterialIcon Kind="OpenInNew" Width="8" Height="8" VerticalAlignment="Bottom" HorizontalAlignment="Left"/>
+		</Button>
+	</Grid>
+</UserControl>

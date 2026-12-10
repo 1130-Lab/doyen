@@ -1,0 +1,95 @@
+{
+  "Application": {
+    "Exchanges": [
+      {
+        "Name": "Kraken",
+        "PublicAPIKey": "<PUBLIC-KEY>",
+        "PrivateAPIKey": "<PRIVATE-KEY>",
+        "PairFormat": "{base}{quote}",
+        "TradeFee": 0.0025,
+        "Aliases": [
+          {
+            "Name": "BTC",
+            "Alias": "XBT"
+          }
+        ],
+        "WithdrawlFees": [
+          {
+            "Symbol": "BTC",
+            "Fee": 0
+          },
+          {
+            "Symbol": "USDT",
+            "Fee": 1.0
+          }
+        ]
+      },
+      {
+        "Name": "MEXC",
+        "PublicAPIKey": "<PUBLIC-KEY>",
+        "PrivateAPIKey": "<PRIVATE-KEY>",
+        "PairFormat": "{base}{quote}"
+      },
+      {
+        "Name": "Coinbase",
+        "PublicAPIKey": "<PUBLIC-KEY>",
+        "PrivateAPIKey": "<PRIVATE-KEY>",
+        "PairFormat": "{base}-{quote}"
+      },
+      {
+        "Name": "Schwab",
+        "AssetType": "Stock",
+        "PublicAPIKey": "<PUBLIC-KEY>",
+        "PrivateAPIKey": "<PRIVATE-KEY>",
+        "PairFormat": "{base}"
+      },
+      {
+        "Name": "BinanceUS",
+        "PublicAPIKey": "<PUBLIC-KEY>",
+        "PrivateAPIKey": "<PRIVATE-KEY>",
+        "PairFormat": "{base}{quote}",
+        "RateLimits": {
+          "OrdersPerDay": 200000,
+          "OrdersPerMinute": 600,
+          "RequestsPerMinute": 1200
+        },
+        "WithdrawlFees": [
+          {
+            "Symbol": "BTC",
+            "Fee": 0.00001
+          }
+        ]
+      },
+      {
+        "Name": "CryptoCom",
+        "PublicAPIKey": "<PUBLIC-KEY>",
+        "PrivateAPIKey": "<PRIVATE-KEY>",
+        "PairFormat": "{base}_{quote}"
+      },
+      {
+        "Name": "ApolloX",
+        "PublicAPIKey": "<PUBLIC-KEY>",
+        "PrivateAPIKey": "<PRIVATE-KEY>",
+        "PairFormat": "{base}{quote}"
+      },
+      {
+        "Name": "Gemini",
+        "PublicAPIKey": "<PUBLIC-KEY>",
+        "PrivateAPIKey": "<PRIVATE-KEY>",
+        "PairFormat": "{base}{quote}"
+      }
+    ]
+  },
+  "Serilog": {
+    "Using": [ "Serilog.Sinks.File" ],
+    "MinimumLevel": "Information",
+    "WriteTo": [
+      {
+        "Name": "File"
+      }
+    ],
+    "Properties": {
+      "Application": "CrossExchange.API"
+    }
+  }
+}

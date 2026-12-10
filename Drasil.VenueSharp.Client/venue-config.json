@@ -1,0 +1,19 @@
+{
+  "Venues": [
+    {
+      "Name": "local",
+      "Exchange": "BinanceUS",
+      "DataPublisherAddress": "127.0.0.1",
+      "DataPublisherPort": 21001,
+      "DataRouterAddress": "127.0.0.1",
+      "DataRouterPort": 21002,
+      "OrderPublisherAddress": "127.0.0.1",
+      "OrderPublisherPort": 21101,
+      "OrderRouterAddress": "127.0.0.1",
+      "OrderRouterPort": 21102,
+      "IsDefault": true
+    }
+  ],
+  "DefaultVenue": "local",
+  "OutputFormat": "table"
+}

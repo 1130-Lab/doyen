@@ -1,0 +1,7 @@
+{
+  "Name": "Default",
+  "Exchange": "BinanceUS",
+  "BaseAsset": "USDT",
+  "PublicAPIKey": "<PUBLIC-KEY>",
+  "PrivateAPIKey": "<PRIVATE-KEY>"
+}

@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="using:CrossExchange.Doyen.ViewModels"
+             x:Class="CrossExchange.Doyen.Views.SettingsView"
+			 x:DataType="vm:SettingsViewModel">
+	<ScrollViewer>
+		<StackPanel Margin="10" Spacing="10">
+			<Label FontSize="{Binding LargeFontSize}">Settings</Label>
+			<StackPanel Margin="30,0,10,0" Width="200" HorizontalAlignment="Left" Spacing="5">
+				<Button FontSize="{Binding NormalFontSize}" Command="{Binding OpenExchangeEditorCommand}">Exchanges</Button>
+				<Button FontSize="{Binding NormalFontSize}" Command="{Binding OpenHotkeyEditorCommand}">Hotkeys</Button>
+				<Button FontSize="{Binding NormalFontSize}" Command="{Binding OpenSymbolEditorCommand}">Symbols</Button>
+			</StackPanel>
+			<Label FontSize="{Binding LargeFontSize}">General</Label>
+			<StackPanel Spacing="5" Margin="30,0,10,0">
+				<StackPanel>
+					<Label FontSize="{Binding NormalFontSize}" Content="Base Asset" />
+					<AutoCompleteBox  FontSize="{Binding NormalFontSize}"
+									  ItemsSource="{Binding SymbolsList}" Text="{Binding SelectedBaseAssetSymbol}" 
+									  Width="120" HorizontalAlignment="Left" Watermark="Base asset" 
+									  IsEnabled="False"
+									  ToolTip.Tip="Asset which other assets' values are derived in the Account view. Currently locked to USDT." />
+				</StackPanel>
+				<Label FontSize="{Binding NormalFontSize}" Content="Layout" />
+				<CheckBox IsChecked="{Binding DefaultLayout3x1}" FontSize="{Binding NormalFontSize}"
+						  Content="Ultrawide 1x3 Layout" 
+						  ToolTip.Tip="Default for ultra-wide (more than 1920p) displays. Places the chart above a row containing depth of book, time and sales, and order entry." />
+				<CheckBox IsChecked="{Binding ShowDockableTitles}" FontSize="{Binding NormalFontSize}"
+						  Content="Display Dockable Window Titles" 
+						  ToolTip.Tip="Default for ultra-HD (more than 1080p) displays. Shows the titles of dockable windows such as Depth of Book and Open Orders." />
+				<Label FontSize="{Binding NormalFontSize}" Content="Application" />
+				<CheckBox Content="Doyen Usage Data" IsChecked="{Binding UsageDataEnabled}" FontSize="{Binding NormalFontSize}" 
+						  ToolTip.Tip="Help improve Doyen by sending basic usage data." />
+				<CheckBox Content="Use WebView for links" IsChecked="{Binding DoyenWebViewEnabled}" 
+						  FontSize="{Binding NormalFontSize}" ToolTip.Tip="Use the in-app WebView when clicking on an applicable link (some will always route to your browser.)"/>
+				<CheckBox Content="Scripted Price Display" IsChecked="{Binding ScriptedPriceDisplay}" 
+						  FontSize="{Binding NormalFontSize}" ToolTip.Tip="If disabled, Doyen will draw candlesticks from in-app logic instead of using the PriceDisplay script by default. May see slight performance increase, but there is no customizability."/>
+				<Label FontSize="{Binding NormalFontSize}" Content="Encrypted Data"/>
+				<CheckBox FontSize="{Binding NormalFontSize}" IsChecked="True" IsEnabled="False" Content="Account"/>
+				<CheckBox FontSize="{Binding NormalFontSize}" IsChecked="{Binding EncryptConfiguration}" Content="Configuration"/>
+				<CheckBox FontSize="{Binding NormalFontSize}" IsChecked="{Binding EncryptLayouts}" Content="Layouts"/>
+			</StackPanel>
+			<Label FontSize="{Binding LargeFontSize}">Sound</Label>
+			<StackPanel Spacing="5" Margin="30,0,10,0">
+				<WrapPanel>
+					<CheckBox FontSize="{Binding NormalFontSize}" Margin="5" IsChecked="{Binding ErrorAlertSounds}">Errors</CheckBox>
+					<CheckBox FontSize="{Binding NormalFontSize}" Margin="5" IsChecked="{Binding WarningsAlertSounds}">Warnings</CheckBox>
+					<CheckBox FontSize="{Binding NormalFontSize}" Margin="5" IsChecked="{Binding MessageAlertSounds}">Messages</CheckBox>
+				</WrapPanel>
+				<Label FontSize="{Binding NormalFontSize}">Volume</Label>
+				<Slider Minimum="0" Maximum="1" Margin="10,0,0,0" HorizontalAlignment="Left" Width="100" Value="{Binding SoundVolume}"/>
+			</StackPanel>
+			<Label FontSize="{Binding LargeFontSize}">Alerts</Label>
+			<StackPanel Spacing="5" Margin="30,0,10,0" IsEnabled="False">
+				<Label FontSize="{Binding NormalFontSize}">Coming Soon!</Label>
+				<CheckBox FontSize="{Binding NormalFontSize}" IsEnabled="False" Content="Email" />
+				<TextBox FontSize="{Binding NormalFontSize}" IsEnabled="False" Watermark="sendto@email.com" />
+				<CheckBox FontSize="{Binding NormalFontSize}" IsEnabled="False" Content="Discord" />
+				<TextBox FontSize="{Binding NormalFontSize}" IsEnabled="False" Watermark="Username . . ." />
+			</StackPanel>
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>

@@ -1,0 +1,154 @@
+// Copyright 2026 1130 Lab, LLC
+// SPDX-License-Identifier: Apache-2.0
+
+syntax = "proto3";
+
+package doyen.v1;
+
+option csharp_namespace = "Doyen.Protos.V1";
+
+import "doyen/v1/common.proto";
+import "doyen/v1/account.proto";
+
+// Order entry. Positions are one-way (net) per symbol.
+service TradingService {
+  rpc PlaceOrder(PlaceOrderRequest) returns (Order);
+  rpc CancelOrder(CancelOrderRequest) returns (Order);
+  rpc CancelAllOrders(CancelAllOrdersRequest) returns (CancelAllOrdersResponse);
+  rpc GetOpenOrders(GetOpenOrdersRequest) returns (GetOpenOrdersResponse);
+  rpc GetOrderHistory(GetOrderHistoryRequest) returns (GetOrderHistoryResponse);
+  rpc GetFills(GetFillsRequest) returns (GetFillsResponse);
+
+  // Real-time order, fill, position, balance and rule events for one account.
+  // The first message is always a snapshot; after that, `sequence` increases by 1 per event.
+  // On a gap or disconnect, reconnect and take the new snapshot.
+  rpc StreamAccountEvents(StreamAccountEventsRequest) returns (stream AccountEvent);
+}
+
+message Order {
+  string order_id = 1;          // Server-assigned.
+  string client_order_id = 2;   // Echoed back.
+  string account_id = 3;
+  string symbol = 4;
+  Side side = 5;
+  OrderType type = 6;
+  TimeInForce time_in_force = 7;
+  string qty = 8;
+  string price = 9;             // Limit price; empty for market types.
+  string stop_price = 10;       // Trigger price for stop/take-profit types.
+  bool reduce_only = 11;
+  OrderStatus status = 12;
+  string filled_qty = 13;
+  string avg_fill_price = 14;
+  string reject_reason = 15;
+  int64 created_ns = 16;
+  int64 updated_ns = 17;
+}
+
+message Fill {
+  string fill_id = 1;
+  string order_id = 2;
+  string client_order_id = 3;
+  string account_id = 4;
+  string symbol = 5;
+  Side side = 6;
+  string price = 7;
+  string qty = 8;
+  string fee = 9;               // In margin asset; negative = rebate.
+  string realized_pnl = 10;
+  Liquidity liquidity = 11;
+  int64 ts_ns = 12;
+}
+
+message PlaceOrderRequest {
+  string account_id = 1;
+  string client_order_id = 2;   // Idempotency key: resending the same id returns the existing order.
+  string symbol = 3;
+  Side side = 4;
+  OrderType type = 5;
+  TimeInForce time_in_force = 6;
+  string qty = 7;
+  string price = 8;
+  string stop_price = 9;
+  bool reduce_only = 10;
+}
+
+message CancelOrderRequest {
+  string account_id = 1;
+  oneof id {
+    string order_id = 2;
+    string client_order_id = 3;
+  }
+}
+
+message CancelAllOrdersRequest {
+  string account_id = 1;
+  string symbol = 2;            // Empty = all symbols.
+}
+
+message CancelAllOrdersResponse {
+  repeated Order canceled = 1;
+}
+
+message GetOpenOrdersRequest {
+  string account_id = 1;
+  string symbol = 2;
+}
+
+message GetOpenOrdersResponse {
+  repeated Order orders = 1;
+}
+
+message GetOrderHistoryRequest {
+  string account_id = 1;
+  string symbol = 2;
+  PageRequest page = 3;
+}
+
+message GetOrderHistoryResponse {
+  repeated Order orders = 1;
+  PageResponse page = 2;
+}
+
+message GetFillsRequest {
+  string account_id = 1;
+  string symbol = 2;
+  PageRequest page = 3;
+}
+
+message GetFillsResponse {
+  repeated Fill fills = 1;
+  PageResponse page = 2;
+}
+
+message StreamAccountEventsRequest {
+  string account_id = 1;
+}
+
+message AccountSnapshot {
+  AccountState account = 1;
+  repeated Position positions = 2;
+  repeated Order open_orders = 3;
+  ChallengeStatus challenge = 4;
+}
+
+message FundingPayment {
+  string symbol = 1;
+  string funding_rate = 2;
+  string amount = 3;            // Negative = paid by the account.
+  int64 ts_ns = 4;
+}
+
+message AccountEvent {
+  uint64 sequence = 1;
+  int64 ts_ns = 2;
+  oneof event {
+    AccountSnapshot snapshot = 3;
+    Order order = 4;
+    Fill fill = 5;
+    Position position = 6;
+    AccountState account = 7;
+    FundingPayment funding = 8;
+    ChallengeStatus challenge = 9;  // Sent on rule progress or a breach.
+  }
+}

@@ -1,0 +1,28 @@
+﻿{
+  "ScriptHosts": [
+    {
+      "Name": "Doyen.Indicators",
+      "Description": "Official Python script host for Doyen Scripting.",
+      "Type": 1,
+      "IgnoreList": [ "charts_pb2.py", "charts_pb2_grpc.py", "common_pb2.py", "common_pb2_grpc.py", "Doyen.Indicators.ScriptManager.py", "Indicator.py" ],
+      "UseShellExecute": false,
+      "ShowWindow": false,
+      "ProcessStartInfo": {
+        "Process": "py",
+        "Arguments": [ "Assets/Indicators/Doyen.Indicators.ScriptManager.py", "--address localhost:5030" ]
+      }
+    },
+    {
+      "Name": "Doyen.Algorithms",
+      "Description": "Official Python script host for Doyen Algorithm Scripting.",
+      "Type": 2,
+      "UseShellExecute": false,
+      "ShowWindow": false,
+      "IgnoreList": [ "algos_pb2.py", "algos_pb2_grpc.py", "common_pb2.py", "common_pb2_grpc.py", "Doyen.Algorithms.ScriptManager.py", "Algorithm.py" ],
+      "ProcessStartInfo": {
+        "Process": "py",
+        "Arguments": [ "Assets/Algorithms/Doyen.Algorithms.ScriptManager.py", "--server localhost:5040", "--client localhost:5041" ]
+      }
+    }
+  ]
+}

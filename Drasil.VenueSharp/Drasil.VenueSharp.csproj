@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <PublishAot>False</PublishAot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Config\socket-config.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Config\exchange-config.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\socket-config.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <!-- Include dev configs only in Debug builds -->
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <Content Include="Config\exchange-config.dev.json" Condition="Exists('Config\exchange-config.dev.json')">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CrossExchange\CrossExchange.Crypto\CrossExchange.Crypto.csproj" />
+    <PackageReference Include="NetMQ" />
+    <PackageReference Include="Serilog.Sinks.Console" />
+  </ItemGroup>
+
+  <ItemGroup>
+  </ItemGroup>
+</Project>

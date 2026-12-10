@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Authors>1130 Lab</Authors>
+    <Version>1.0.4</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="ApiClient.cs" />
+    <Compile Remove="Streamer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DashedJsonNamingPolicy" />
+    <PackageReference Include="Newtonsoft.Json" />
+    <PackageReference Include="WebSocket4Net" />
+  </ItemGroup>
+
+</Project>

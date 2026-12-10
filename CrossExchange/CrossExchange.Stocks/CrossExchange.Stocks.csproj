@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>1.0.0.17</Version>
+    <Title>CrossExchange - Stocks</Title>
+    <Authors>Michael McCabe</Authors>
+    <Company>1130 Lab</Company>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\SchwabApiCS\SchwabApiCS.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CrossExchange.Models\CrossExchange.Models.csproj" />
+    <ProjectReference Include="..\IBKR.Net\IBKR.Net.csproj" />
+  </ItemGroup>
+</Project>

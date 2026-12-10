@@ -1,0 +1,144 @@
+// Copyright 2026 1130 Lab, LLC
+// SPDX-License-Identifier: Apache-2.0
+
+syntax = "proto3";
+
+package doyen.v1;
+
+option csharp_namespace = "Doyen.Protos.V1";
+
+import "doyen/v1/common.proto";
+
+// Accounts, positions and evaluation-challenge state.
+// Account creation, purchase and payouts live in the web portal, not here.
+service AccountService {
+  rpc ListAccounts(ListAccountsRequest) returns (ListAccountsResponse);
+  rpc GetAccount(GetAccountRequest) returns (AccountState);
+  rpc GetPositions(GetPositionsRequest) returns (GetPositionsResponse);
+  rpc SetLeverage(SetLeverageRequest) returns (SetLeverageResponse);
+  rpc GetChallengeStatus(GetChallengeStatusRequest) returns (ChallengeStatus);
+}
+
+enum AccountStatus {
+  ACCOUNT_STATUS_UNSPECIFIED = 0;
+  ACCOUNT_STATUS_ACTIVE = 1;
+  ACCOUNT_STATUS_PASSED = 2;     // Phase target met; trading locked until promoted.
+  ACCOUNT_STATUS_FAILED = 3;     // Rule breached; trading locked, positions closed.
+  ACCOUNT_STATUS_SUSPENDED = 4;  // Admin hold.
+  ACCOUNT_STATUS_CLOSED = 5;
+}
+
+enum ChallengePhase {
+  CHALLENGE_PHASE_UNSPECIFIED = 0;
+  CHALLENGE_PHASE_EVALUATION_1 = 1;
+  CHALLENGE_PHASE_EVALUATION_2 = 2;
+  CHALLENGE_PHASE_FUNDED = 3;    // Simulated funded stage, eligible for payouts.
+}
+
+message AccountState {
+  string account_id = 1;
+  string name = 2;               // e.g. "50K Challenge #3"
+  AccountStatus status = 3;
+  ChallengePhase phase = 4;
+  string currency = 5;           // "USDT"
+  string starting_balance = 6;
+  string balance = 7;            // Cash after realized PnL, fees and funding.
+  string unrealized_pnl = 8;
+  string equity = 9;             // balance + unrealized_pnl
+  string initial_margin = 10;
+  string maintenance_margin = 11;
+  string available_balance = 12;
+  MarginMode margin_mode = 13;
+  int64 ts_ns = 14;
+}
+
+message Position {
+  string account_id = 1;
+  string symbol = 2;
+  string qty = 3;                // Signed: positive = long, negative = short, "0" = flat.
+  string entry_price = 4;
+  string mark_price = 5;
+  string unrealized_pnl = 6;
+  string realized_pnl = 7;       // Since the position was opened.
+  int32 leverage = 8;
+  string liquidation_price = 9;
+  string initial_margin = 10;
+  string maintenance_margin = 11;
+  int64 ts_ns = 12;
+}
+
+enum RuleType {
+  RULE_TYPE_UNSPECIFIED = 0;
+  RULE_TYPE_PROFIT_TARGET = 1;
+  RULE_TYPE_MAX_DAILY_LOSS = 2;
+  RULE_TYPE_MAX_DRAWDOWN = 3;
+  RULE_TYPE_TRAILING_DRAWDOWN = 4;
+  RULE_TYPE_MIN_TRADING_DAYS = 5;
+  RULE_TYPE_MAX_TRADING_DAYS = 6;
+  RULE_TYPE_CONSISTENCY = 7;     // e.g. no single day above X% of total profit.
+  RULE_TYPE_MAX_LEVERAGE = 8;
+  RULE_TYPE_MAX_POSITION_SIZE = 9;
+}
+
+enum RuleState {
+  RULE_STATE_UNSPECIFIED = 0;
+  RULE_STATE_IN_PROGRESS = 1;    // Target-type rule not yet met.
+  RULE_STATE_OK = 2;             // Limit-type rule not breached / target met.
+  RULE_STATE_WARNING = 3;        // Near a limit.
+  RULE_STATE_BREACHED = 4;
+}
+
+// One rule and live progress. Values are strings in account currency, percent or day counts
+// depending on the rule; `display` is a ready-made human label for UIs.
+message RuleProgress {
+  RuleType type = 1;
+  RuleState state = 2;
+  string limit = 3;              // Threshold, e.g. loss floor equity "47500" or target "4000".
+  string current = 4;            // Current measured value.
+  string display = 5;            // e.g. "Daily loss: -$820 / -$2,500"
+}
+
+message ChallengeStatus {
+  string account_id = 1;
+  ChallengePhase phase = 2;
+  AccountStatus status = 3;
+  repeated RuleProgress rules = 4;
+  int32 trading_days = 5;
+  int64 phase_started_ns = 6;
+  int64 daily_reset_ns = 7;      // Next daily-loss reset time.
+  string fail_reason = 8;
+}
+
+message ListAccountsRequest {}
+
+message ListAccountsResponse {
+  repeated AccountState accounts = 1;
+}
+
+message GetAccountRequest {
+  string account_id = 1;
+}
+
+message GetPositionsRequest {
+  string account_id = 1;
+  string symbol = 2;             // Empty = all.
+}
+
+message GetPositionsResponse {
+  repeated Position positions = 1;
+}
+
+message SetLeverageRequest {
+  string account_id = 1;
+  string symbol = 2;
+  int32 leverage = 3;
+}
+
+message SetLeverageResponse {
+  string symbol = 1;
+  int32 leverage = 2;
+}
+
+message GetChallengeStatusRequest {
+  string account_id = 1;
+}

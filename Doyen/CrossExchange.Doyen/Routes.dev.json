@@ -1,0 +1,17 @@
+{
+  "BaseApiUrl": "https://1130lab:5001",
+  "BaseApiVersion": "v1",  
+  "BaseWebsiteUrl": "https://www.doyentrading.com",
+  "SimUrl": "http://localhost:5100",
+  "ApiRoutes": {
+    "NewsHub": "/newshub"
+  },
+  "WebRoutes": {
+    "Guide": "/guide",
+    "Roadmap": "/roadmap",
+    "Manual": "/manual"
+  },
+  "DrasilRoutes": {
+    "AlgoHub": "/algorithmsHub"
+  }
+}

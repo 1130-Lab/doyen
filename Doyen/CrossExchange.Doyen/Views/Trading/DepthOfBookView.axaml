@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			xmlns:styles="clr-namespace:CrossExchange.Doyen.Models.Styles"
+            xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+			xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+			xmlns:suki="https://github.com/kikipoulet/SukiUI"
+            mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+            x:Class="CrossExchange.Doyen.Views.DepthOfBookView"
+            x:DataType="vm:DepthOfBookViewModel">
+	<ScrollViewer>
+		<Grid>
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="*" />
+			</Grid.RowDefinitions>
+
+			<Expander Header="Settings" IsExpanded="False" ExpandDirection="Down" Grid.ColumnSpan="3" Grid.Row="0">
+				<DockPanel>
+					<suki:GroupBox Header="Enable" DockPanel.Dock="Left" Margin="15">
+						<Button VerticalAlignment="Center" Command="{Binding EditBookSettingsCommand}" ToolTip.Tip="Enable editing." 
+								Padding="0" BorderThickness="0" >
+							<icon:MaterialIcon Width="{Binding SmallIconSize}" Kind="{Binding EditBookSettingsIconKind}"/>
+						</Button>
+					</suki:GroupBox>
+					<suki:GroupBox Header="General Settings" DockPanel.Dock="Left" Margin="15">
+						<StackPanel Orientation="Horizontal" VerticalAlignment="Center" Spacing="5" MaxHeight="32">
+							<TextBlock Width="{Binding NormalButtonWidth}" FontSize="{Binding NormalFontSize}" 
+									   IsEnabled="{Binding EditModeEnabled}" IsHitTestVisible="{Binding EditModeEnabled}" Text="Depth Levels:" VerticalAlignment="Center" />
+							<NumericUpDown Width="{Binding NormalButtonWidth}" FontSize="{Binding NormalFontSize}"
+										   Name="spin_Depth" AllowSpin="{Binding EditModeEnabled}" Spinned="NumericUpDown_Spinned" Text="{Binding Depth}" FormatString="0" />
+						</StackPanel>
+					</suki:GroupBox>
+					<suki:GroupBox Header="Book Condense Settings" DockPanel.Dock="Right" Margin="15">
+						<StackPanel Orientation="Horizontal" MaxHeight="32" Spacing="5">
+							<ComboBox Width="{Binding NormalButtonWidth}" FontSize="{Binding NormalFontSize}" 
+									  Name="combo_CondenseType" IsEnabled="{Binding EditModeEnabled}" SelectionChanged="combo_CondenseOptionChanged" MinWidth="150" ItemsSource="{Binding CondenseOptions}" SelectedValue="{Binding CondenseOptionSelected}" />
+							<Label Width="{Binding NormalButtonWidth}" FontSize="{Binding NormalFontSize}" 
+								   VerticalAlignment="Center">Quantity:</Label>
+							<TextBox Width="{Binding NormalButtonWidth}" FontSize="{Binding NormalFontSize}" 
+									 Name="txt_CondenseAmount" IsEnabled="{Binding EditModeEnabled}" MinWidth="120" TextChanged="textbox_CondenseSizeChanged" Text="{Binding CondenseSize}" Background="{Binding CondenseEntryColor}" />
+							<Button Command="{Binding CondenseEnabledCommand}" IsEnabled="{Binding EditModeEnabled}" IsHitTestVisible="{Binding CondenseToggle}"
+									Padding="0" BorderThickness="0" ToolTip.Tip="Whether condensed book settings are valid and applied to the book.">
+								<icon:MaterialIcon Width="{Binding SmallIconSize}" Kind="{Binding CondenseBookStatusIconKind}"/>
+							</Button>
+						</StackPanel>
+					</suki:GroupBox>
+				</DockPanel>
+			</Expander>
+			<DockPanel Grid.Row="1" Name="DepthOfBookGridStackPanel">
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="1*" />
+						<ColumnDefinition Width="3" />
+						<ColumnDefinition Width="1*" />
+					</Grid.ColumnDefinitions>
+					<Panel Grid.Column="0">
+						<DataGrid x:Name="dg_BidBook" ItemsSource="{Binding BidBookGridData}"
+								  IsReadOnly="True" CanUserSortColumns="False" CanUserReorderColumns="True" CanUserResizeColumns="True">
+							<DataGrid.Columns>
+								<DataGridTextColumn Header="Exchange" Binding="{Binding Exchange}"/>
+								<DataGridTextColumn Header="Price" Binding="{Binding Price}"/>
+								<DataGridTextColumn Header="Size" Binding="{Binding Size}"/>
+								<DataGridTextColumn Header="Notional" Binding="{Binding Notional}"/>
+							</DataGrid.Columns>
+						</DataGrid>
+					</Panel>
+					<GridSplitter Grid.Column="1"/>
+					<Panel Grid.Column="2">
+						<DataGrid x:Name="dg_AskBook" ItemsSource="{Binding AskBookGridData}"
+								  IsReadOnly="True" CanUserSortColumns="False" CanUserReorderColumns="True" CanUserResizeColumns="True">
+							<DataGrid.Columns>
+								<DataGridTextColumn Header="Exchange" Binding="{Binding Exchange}"/>
+								<DataGridTextColumn Header="Price" Binding="{Binding Price}"/>
+								<DataGridTextColumn Header="Size" Binding="{Binding Size}"/>
+								<DataGridTextColumn Header="Notional" Binding="{Binding Notional}"/>
+							</DataGrid.Columns>
+						</DataGrid>
+					</Panel>
+				</Grid>
+			</DockPanel>
+		</Grid>
+	</ScrollViewer>
+</UserControl>

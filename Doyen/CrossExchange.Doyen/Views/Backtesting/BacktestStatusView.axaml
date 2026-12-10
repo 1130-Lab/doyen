@@ -1,0 +1,244 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:suki="https://github.com/kikipoulet/SukiUI"
+             xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+             x:Class="CrossExchange.Doyen.Views.BacktestStatusView"
+             x:DataType="vm:BacktestStatusViewModel">
+    <Design.DataContext>
+        <vm:BacktestStatusViewModel />
+    </Design.DataContext>
+    <Panel>
+
+        <!-- ?? Empty state ?? -->
+        <TextBlock Text="Select or add a backtest to get started."
+                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                   IsVisible="{Binding !HasEntry}"
+                   Opacity="0.4" FontSize="{Binding NormalFontSize}" />
+
+        <ScrollViewer IsVisible="{Binding HasEntry}">
+            <StackPanel Spacing="6" Margin="6">
+
+                <!-- ?? Configuration card (Configuring state only) ?? -->
+                <suki:GlassCard IsVisible="{Binding IsConfiguring}">
+                    <StackPanel Spacing="8">
+                        <TextBlock FontSize="{Binding NormalFontSize}" FontWeight="Bold" Text="Configuration" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="160" Text="Name:"
+                                       FontWeight="Bold" VerticalAlignment="Center" />
+                            <TextBox FontSize="{Binding SmallFontSize}" MinWidth="220"
+                                     Text="{Binding BacktestName}" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="160" Text="Exchange:"
+                                       FontWeight="Bold" VerticalAlignment="Center" />
+                            <ComboBox FontSize="{Binding SmallFontSize}" MinWidth="160"
+                                      ItemsSource="{Binding AvailableExchanges}"
+                                      SelectedValue="{Binding Exchange}" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="160" Text="Symbol:"
+                                       FontWeight="Bold" VerticalAlignment="Center" />
+                            <ComboBox FontSize="{Binding SmallFontSize}" MinWidth="160"
+                                      ItemsSource="{Binding AvailableSymbols}"
+                                      SelectedValue="{Binding Symbol}" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="160" Text="Starting Balance:"
+                                       FontWeight="Bold" VerticalAlignment="Center" />
+                            <NumericUpDown FontSize="{Binding SmallFontSize}" MinWidth="160"
+                                           Value="{Binding StartingBalance}"
+                                           Minimum="0" Increment="1000" FormatString="F2" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="160" Text="Execution Method:"
+                                       FontWeight="Bold" VerticalAlignment="Center" />
+                            <ComboBox FontSize="{Binding SmallFontSize}" MinWidth="180"
+                                      ItemsSource="{Binding ExecutionMethods}"
+                                      SelectedValue="{Binding ExecutionMethod}" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="160" Text="Fill Method:"
+                                       FontWeight="Bold" VerticalAlignment="Center" />
+                            <ComboBox FontSize="{Binding SmallFontSize}" MinWidth="160"
+                                      ItemsSource="{Binding FillMethods}"
+                                      SelectedValue="{Binding FillMethod}" />
+                        </StackPanel>
+
+                        <Button Margin="0,4,0,0" HorizontalAlignment="Left"
+                                Command="{Binding RunCommand}"
+                                Content="?  Run Backtest" />
+                    </StackPanel>
+                </suki:GlassCard>
+
+                <!-- ?? Running card ?? -->
+                <suki:GlassCard IsVisible="{Binding IsRunning}">
+                    <StackPanel Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <TextBlock FontSize="{Binding NormalFontSize}" FontWeight="Bold"
+                                       Text="{Binding BacktestName}" />
+                            <TextBlock FontSize="{Binding NormalFontSize}" Text="·" />
+                            <TextBlock FontSize="{Binding NormalFontSize}" Text="{Binding Exchange}" />
+                            <TextBlock FontSize="{Binding NormalFontSize}" Text="{Binding Symbol}" />
+                        </StackPanel>
+                        <ProgressBar Minimum="0" Maximum="100"
+                                     Value="{Binding Progress}"
+                                     Height="8" Margin="0,2,0,0" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}"
+                                       Text="{Binding Progress, StringFormat={}{0}%}" />
+                            <Button HorizontalAlignment="Left"
+                                    Command="{Binding StopCommand}"
+                                    Content="?  Stop" />
+                        </StackPanel>
+                    </StackPanel>
+                </suki:GlassCard>
+
+                <!-- ?? Results header (Completed / Failed) ?? -->
+                <suki:GlassCard IsVisible="{Binding HasResults}">
+                    <StackPanel Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="4">
+                            <TextBlock FontSize="{Binding NormalFontSize}" FontWeight="Bold"
+                                       Text="{Binding BacktestName}" />
+                            <TextBlock FontSize="{Binding NormalFontSize}" Text="(" />
+                            <TextBlock FontSize="{Binding NormalFontSize}" Text="{Binding BacktestId}" />
+                            <TextBlock FontSize="{Binding NormalFontSize}" Text=")" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding Exchange}" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}" Text="·" />
+                            <TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding Symbol}" FontWeight="Bold" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="160"
+                                       Text="State:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding State}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="160"
+                                       Text="Execution Method:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding ExecutionMethod}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="160"
+                                       Text="Fill Method:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding FillMethod}" />
+                        </StackPanel>
+                        <TextBlock FontSize="{Binding SmallFontSize}"
+                                   Text="{Binding ErrorMessage}"
+                                   Foreground="OrangeRed"
+                                   IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                        <Button Margin="0,4,0,0" HorizontalAlignment="Left"
+                                Command="{Binding RunCommand}"
+                                Content="?  Run Again" />
+                    </StackPanel>
+                </suki:GlassCard>
+
+                <!-- ?? P&L summary ?? -->
+                <suki:GlassCard IsVisible="{Binding HasResults}">
+                    <StackPanel Spacing="4">
+                        <TextBlock FontSize="{Binding NormalFontSize}" FontWeight="Bold" Text="P &amp; L" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="200"
+                                       Text="Starting Balance:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}"
+                                       Text="{Binding StartingBalance, StringFormat={}{0:F2}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="200"
+                                       Text="Ending Balance:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}"
+                                       Text="{Binding EndingBalance, StringFormat={}{0:F2}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="200"
+                                       Text="Profit / Loss:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}"
+                                       Text="{Binding ProfitLoss, StringFormat={}{0:+0.##;-0.##;0}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="200"
+                                       Text="P&amp;L %:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}"
+                                       Text="{Binding ProfitLossPercentage, StringFormat={}{0:+0.##;-0.##;0}%}" />
+                        </StackPanel>
+                    </StackPanel>
+                </suki:GlassCard>
+
+                <!-- ?? Trade statistics ?? -->
+                <suki:GlassCard IsVisible="{Binding HasResults}">
+                    <StackPanel Spacing="4">
+                        <TextBlock FontSize="{Binding NormalFontSize}" FontWeight="Bold" Text="Trade Statistics" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="200"
+                                       Text="Total Trades:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding TotalTrades}" />
+                        </StackPanel>
+                        <StackPanel Margin="10,0,0,0" Spacing="2">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock FontSize="{Binding SmallFontSize}" Width="190" Text="Winning:" />
+                                <TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding WinningTrades}" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock FontSize="{Binding SmallFontSize}" Width="190" Text="Losing:" />
+                                <TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding LosingTrades}" />
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="200"
+                                       Text="Avg Return:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}"
+                                       Text="{Binding AverageReturn, StringFormat={}{0:F4}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="200"
+                                       Text="Max Return:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}"
+                                       Text="{Binding MaxReturn, StringFormat={}{0:F4}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="200"
+                                       Text="Min Return:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}"
+                                       Text="{Binding MinReturn, StringFormat={}{0:F4}}" />
+                        </StackPanel>
+                    </StackPanel>
+                </suki:GlassCard>
+
+                <!-- ?? Risk metrics ?? -->
+                <suki:GlassCard IsVisible="{Binding HasResults}">
+                    <StackPanel Spacing="4">
+                        <TextBlock FontSize="{Binding NormalFontSize}" FontWeight="Bold" Text="Risk Metrics" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="200"
+                                       Text="Sharpe Ratio:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}"
+                                       Text="{Binding SharpeRatio, StringFormat={}{0:F4}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="200"
+                                       Text="Sortino Ratio:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}"
+                                       Text="{Binding SortinoRatio, StringFormat={}{0:F4}}" />
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock FontSize="{Binding SmallFontSize}" Width="200"
+                                       Text="Max Drawdown:" FontWeight="Bold" />
+                            <TextBlock FontSize="{Binding SmallFontSize}"
+                                       Text="{Binding MaxDrawdown, StringFormat={}{0:F2}}" />
+                        </StackPanel>
+                    </StackPanel>
+                </suki:GlassCard>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Panel>
+</UserControl>

@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.AccountView"
+             x:DataType="vm:AccountViewModel">
+	<ScrollViewer HorizontalScrollBarVisibility="Visible">
+		<Grid Name="grid_VisibleContent">
+			<DockPanel Name="AccountBalanceStackPanel" >
+				<StackPanel>
+					<StackPanel>
+						<Label FontSize="{Binding SmallFontSize}" Content="{Binding VisibleBalance}" />
+					</StackPanel>
+					<DataGrid Name="datagrid_AccountBalances" IsReadOnly="True" ItemsSource="{Binding CurrentPositionsData}" AutoGenerateColumns="False" CanUserReorderColumns="True" CanUserResizeColumns="True">
+						<DataGrid.Columns>
+							<DataGridTextColumn Header="Account" Binding="{Binding Account}" />
+							<DataGridTextColumn Header="Exchange" Binding="{Binding Exchange}" />
+							<DataGridTextColumn Header="Symbol" Binding="{Binding Symbol}" />
+							<DataGridTextColumn Header="Available" Binding="{Binding Available}" />
+							<DataGridTextColumn Header="Locked" Binding="{Binding Locked}" />
+							<DataGridTextColumn Header="Total" Binding="{Binding Total}" />
+							<DataGridTextColumn Header="Value" Binding="{Binding Value}" />
+							<DataGridTextColumn Header="Balance" Binding="{Binding Balance}" />
+						</DataGrid.Columns>
+					</DataGrid>
+				</StackPanel>
+			</DockPanel>
+		</Grid>
+	</ScrollViewer>
+</UserControl>

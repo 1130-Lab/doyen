@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="using:CrossExchange.Doyen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.ScriptSettingsView"
+			 x:DataType="vm:ScriptSettingsViewModel">
+	<Design.DataContext>
+		<vm:ScriptSettingsViewModel />
+	</Design.DataContext>
+	<ScrollViewer>
+		<DockPanel>
+			<StackPanel Margin="10">
+				<DockPanel>
+					<Button IsEnabled="{Binding HasChanges}" Command="{Binding SaveCommand}"
+							Content="Save" DockPanel.Dock="Right"/>
+					<TextBlock Text="{Binding Title}"/>
+				</DockPanel>
+				<TextBlock Text="{Binding Description}"/>
+				<StackPanel Name="stack_PropertyStack">
+				</StackPanel>
+			</StackPanel>
+			<Expander ExpandDirection="Left" Header="Output (json)">
+				<TextBlock Margin="10" Text="{Binding Json}" DockPanel.Dock="Bottom" />
+			</Expander>
+		</DockPanel>
+	</ScrollViewer>
+</UserControl>

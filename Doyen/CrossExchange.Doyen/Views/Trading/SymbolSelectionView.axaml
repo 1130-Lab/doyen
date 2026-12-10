@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+             x:Class="CrossExchange.Doyen.Views.SymbolSelectionView"
+			 x:DataType="vm:SymbolSelectionViewModel">
+	<UserControl.DataContext>
+		<vm:SymbolSelectionViewModel/>
+	</UserControl.DataContext>
+	<StackPanel Orientation="Horizontal">
+		<!--
+		<StackPanel Orientation="Horizontal" IsVisible="True">
+			<Button Padding="0" BorderThickness="0" VerticalAlignment="Top" Command="{Binding MinimizeSymbolSelectionCommand}">
+				<icon:MaterialIcon Width="8" Kind="Pin"/>
+			</Button>
+			<Label FontSize="8" VerticalContentAlignment="Top" VerticalAlignment="Top" IsVisible="{Binding SymbolSelectionMinimized}">Symbol Selection</Label>
+		</StackPanel>
+		-->
+		<StackPanel Orientation="Horizontal" IsVisible="{Binding SymbolSelectionMinimizedFalse}">
+			<AutoCompleteBox Width="120" Height="{Binding NormalIconSize}" FontSize="{Binding NormalFontSize}" Text="{Binding Symbol}" MinimumPrefixLength="1" MaxDropDownHeight="200" ItemsSource="{Binding SymbolsList}" Watermark="Symbol" />
+			<Button Padding="0" BorderThickness="0" IsEnabled="{Binding IsValidSymbol}" Command="{Binding SelectCommand}">
+				<icon:MaterialIcon Width="{Binding SmallIconSize}" Kind="PlusBox"/>
+			</Button>
+			<TextBlock VerticalAlignment="Center" Text="{Binding SymbolCount}" />
+		</StackPanel>
+	</StackPanel>
+</UserControl>

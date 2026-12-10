@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:doyen="using:CrossExchange.Doyen"
+             xmlns:local="using:CrossExchange.Doyen.Views"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+             xmlns:suki="https://github.com/kikipoulet/SukiUI"
+			 xmlns:material="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.DoyenNewsFeedView"
+			 x:DataType="vm:DoyenNewsFeedViewModel">
+		<Design.DataContext>
+			<vm:DoyenNewsFeedViewModel />
+		</Design.DataContext>
+		<UserControl.Resources>
+			<local:SentimentToBrushConverter x:Key="SentimentBrushConverter" />
+			<local:SymbolToBrushConverter x:Key="SymbolBrushConverter" />
+		</UserControl.Resources>
+		<Grid>
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto" />
+				<RowDefinition Height="2" />
+				<RowDefinition Height="24" />
+				<RowDefinition Height="*" />
+			</Grid.RowDefinitions>
+			<ContentControl Grid.Row="0" Content="{Binding SelectedArticle}" />
+			<GridSplitter Grid.Row="1" />
+			<DockPanel Grid.Row="2">
+				<StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+					<Label>Search</Label>
+					<Button Command="{Binding FilterNewsCommand}" ToolTip.Tip="Filter articles by entered symbol."
+							BorderThickness="0" VerticalAlignment="Center" >
+						<material:MaterialIcon Kind="FilterList" />
+					</Button>
+					<AutoCompleteBox MinWidth="128" ItemsSource="{Binding SymbolsList}" SelectedItem="{Binding SymbolFilter}" Watermark="Enter symbol..."
+									 Opacity="0.5" Background="Gray" />
+					<Button Command="{Binding ClearFilterCommand}" ToolTip.Tip="Clear symbol filter."
+							BorderThickness="0" VerticalAlignment="Center" >
+						<material:MaterialIcon Kind="FilterRemove" />
+					</Button>
+				</StackPanel>
+			</DockPanel>
+			<DataGrid x:Name="dg_NewsArticles" Grid.Row="3" ItemsSource="{Binding Articles}"
+				  CanUserSortColumns="True" CanUserReorderColumns="True" CanUserResizeColumns="True">
+				<DataGrid.Columns>
+					<DataGridTemplateColumn Header="Symbol">
+						<DataGridTemplateColumn.CellTemplate>
+							<DataTemplate>
+								<TextBlock Text="{Binding Symbol}" Foreground="{Binding Symbol, Converter={StaticResource SymbolBrushConverter}}" />
+							</DataTemplate>
+						</DataGridTemplateColumn.CellTemplate>
+					</DataGridTemplateColumn>
+					<DataGridTextColumn Header="Title" Binding="{Binding Title}"/>
+					<DataGridTemplateColumn Header="SentimentLabel">
+						<DataGridTemplateColumn.CellTemplate>
+							<DataTemplate>
+								<TextBlock Text="{Binding SentimentLabel}" Foreground="{Binding SentimentLabel, Converter={StaticResource SentimentBrushConverter}}" />
+							</DataTemplate>
+						</DataGridTemplateColumn.CellTemplate>
+					</DataGridTemplateColumn>
+					<DataGridTextColumn Header="Publisher" Binding="{Binding Publisher}"/>
+					<DataGridTextColumn Header="PublishDate" Binding="{Binding PublishDate}"/>
+				</DataGrid.Columns>
+			</DataGrid>
+		</Grid>
+</UserControl>

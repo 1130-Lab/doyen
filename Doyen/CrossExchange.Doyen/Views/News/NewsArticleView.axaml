@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+			 xmlns:view="clr-namespace:CrossExchange.Doyen.Views"
+             xmlns:suki="https://github.com/kikipoulet/SukiUI"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.NewsArticleView"
+			 x:DataType="vm:NewsArticleViewModel">
+	<Design.DataContext>
+		<vm:NewsArticleViewModel />
+	</Design.DataContext>
+	<StackPanel Spacing="3">
+		<TextBlock Text="{Binding Title}" FontWeight="Black" />
+		<StackPanel Orientation="Horizontal" Spacing="5">
+			<TextBlock Text="{Binding Symbol}" Foreground="{Binding SymbolColor}"
+						FontSize="12" />
+			<TextBlock Text="{Binding PublishDate}"
+						FontSize="12" Margin="0,0,5,0" Padding="0" VerticalAlignment="Center" />
+			<TextBlock Text="{Binding SentimentLabel}"
+						Foreground="{Binding SentimentLabelColor}" IsVisible="{Binding SentimentLoaded}"
+						FontSize="12" Margin="0,0,5,0" Padding="0" VerticalAlignment="Center" />
+			<TextBlock Text="{Binding SentimentScore}" IsVisible="{Binding SentimentLoaded}"
+						FontSize="12" Padding="0" VerticalAlignment="Center"/>
+		</StackPanel>
+		<StackPanel Orientation="Horizontal">
+			<Label VerticalAlignment="Center" Content="Source:" FontSize="12" />
+			<view:DoyenLinkButton LinkText="{Binding Publisher}" LinkUrl="{Binding Link}"/>
+		</StackPanel>
+		<Label IsVisible="{Binding IsAnalyzing}" FontSize="10" Content="{Binding ProgressText}" />
+		<ProgressBar IsVisible="{Binding IsAnalyzing}" ShowProgressText="True" Value="{Binding TasksComplete}" IsIndeterminate="False" />
+		<TextBlock Margin="4" FontSize="12" Text="{Binding Summary}" TextWrapping="Wrap" IsVisible="{Binding SummaryLoaded}" />
+	</StackPanel>
+</UserControl>

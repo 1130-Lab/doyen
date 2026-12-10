@@ -1,0 +1,239 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+		<AssemblyVersion>0.5.2</AssemblyVersion>
+		<Configurations>Debug;Release;FREE;DEBUG_FREE</Configurations>
+	</PropertyGroup>
+
+	<!-- FREE and DEBUG_FREE configurations disable algorithms, news, and multiple charts -->
+	<PropertyGroup Condition="'$(Configuration)' == 'FREE'">
+		<!-- expose FREE symbol and disable features via defines -->
+		<DefineConstants>$(DefineConstants);FREE</DefineConstants>
+
+		<!-- make FREE behave like Release: optimized, no debug symbols, portable pdb format -->
+		<Optimize>true</Optimize>
+		<DebugType>portable</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<Deterministic>true</Deterministic>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)' == 'DEBUG_FREE'">
+		<DefineConstants>$(DefineConstants);DEBUG_FREE</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<AvaloniaResource Include="Assets\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<AvaloniaResource Remove="Assets\Algorithms\Algorithm.py" />
+		<AvaloniaResource Remove="Assets\Algorithms\algos_pb2.py" />
+		<AvaloniaResource Remove="Assets\Algorithms\algos_pb2_grpc.py" />
+		<AvaloniaResource Remove="Assets\Algorithms\common_pb2.py" />
+		<AvaloniaResource Remove="Assets\Algorithms\common_pb2_grpc.py" />
+		<AvaloniaResource Remove="Assets\Algorithms\Doyen.Algorithms.ScriptManager.py" />
+		<AvaloniaResource Remove="Assets\Algorithms\GridTrader.py" />
+		<AvaloniaResource Remove="Assets\Algorithms\Scalpbot.py" />
+		<AvaloniaResource Remove="Assets\Algorithms\SimpleTestAlgorithm.py" />
+		<AvaloniaResource Remove="Assets\Indicators\charts_pb2.py" />
+		<AvaloniaResource Remove="Assets\Indicators\charts_pb2_grpc.py" />
+		<AvaloniaResource Remove="Assets\Indicators\common_pb2.py" />
+		<AvaloniaResource Remove="Assets\Indicators\common_pb2_grpc.py" />
+		<AvaloniaResource Remove="Assets\Indicators\Doyen.Indicators.ScriptManager.py" />
+		<AvaloniaResource Remove="Assets\Indicators\EMA.py" />
+		<AvaloniaResource Remove="Assets\Indicators\Indicator.py" />
+		<AvaloniaResource Remove="Assets\Indicators\PriceDisplay.py" />
+		<AvaloniaResource Remove="Assets\Indicators\RSI.py" />
+		<AvaloniaResource Remove="Assets\Indicators\SMA.py" />
+		<AvaloniaResource Remove="Assets\Indicators\StochasticOscillator.py" />
+		<AvaloniaResource Remove="Assets\SFX\Classic.wav" />
+		<AvaloniaResource Remove="Assets\SFX\Error.wav" />
+		<AvaloniaResource Remove="Assets\SFX\Fantasy.wav" />
+		<AvaloniaResource Remove="Assets\SFX\HiTech.wav" />
+		<AvaloniaResource Remove="Assets\SFX\Message.wav" />
+		<AvaloniaResource Remove="Assets\SFX\online.wav" />
+		<AvaloniaResource Remove="Assets\SFX\Warning.wav" />
+	</ItemGroup>
+
+	<!-- Conditionally exclude algorithm-related files from compilation -->
+	<ItemGroup Condition="'$(Configuration)' == 'FREE' Or '$(Configuration)' == 'DEBUG_FREE'">
+		<Compile Remove="ViewModels\Algorithms\**\*" />
+		<Compile Remove="Views\Algorithms\**\*" />
+		<Compile Remove="Scripting\Algorithms\**\*" />
+		<AvaloniaXaml Remove="Views\Algorithms\**\*.axaml" />
+		<AvaloniaResource Remove="Views\Algorithms\**\*" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(Configuration)' == 'FREE' Or '$(Configuration)' == 'DEBUG_FREE'">
+		<Compile Remove="ViewModels\News\**\*" />
+		<Compile Remove="Views\News\**\*" />
+		<AvaloniaXaml Remove="Views\News\**\*.axaml" />
+		<AvaloniaResource Remove="Views\News\**\*" />
+	</ItemGroup>
+
+	<!-- Conditionally include algorithm assets only when algorithms are enabled -->
+	<ItemGroup Condition="!$(DefineConstants.Contains('DISABLE_ALGORITHMS'))">
+		<Content Include="Assets\Algorithms\Algorithm.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Algorithms\algos_pb2.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Algorithms\algos_pb2_grpc.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Algorithms\common_pb2.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Algorithms\common_pb2_grpc.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Algorithms\Doyen.Algorithms.ScriptManager.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Algorithms\GridTrader.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<!-- Always include indicators (they are core functionality) -->
+	<ItemGroup>
+		<Content Include="Assets\Algorithms\Scalpbot.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Algorithms\SimpleTestAlgorithm.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Indicators\charts_pb2.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Indicators\charts_pb2_grpc.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Indicators\common_pb2.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Indicators\common_pb2_grpc.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Indicators\Doyen.Indicators.ScriptManager.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Indicators\EMA.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Indicators\Indicator.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Indicators\PriceDisplay.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Indicators\RSI.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Indicators\SMA.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\Indicators\StochasticOscillator.py">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<!-- Always include sound assets -->
+	<ItemGroup>
+		<Content Include="Assets\SFX\Classic.wav">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\SFX\Error.wav">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\SFX\Fantasy.wav">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\SFX\HiTech.wav">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\SFX\Message.wav">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\SFX\Online.wav">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Assets\SFX\Warning.wav">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<!-- Always include configuration files -->
+	<ItemGroup>
+		<Content Include="Routes.dev.json" Condition="'$(Configuration)' == 'Debug' OR '$(Configuration)' == 'DEBUG_FREE'">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Routes.json" Condition="'$(Configuration)' == 'Release' OR '$(Configuration)' == 'FREE'">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="ScriptHosts.dev.json" Condition="'$(Configuration)' == 'Debug' OR '$(Configuration)' == 'DEBUG_FREE'">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<Content Include="ScriptHosts.json" Condition="'$(Configuration)' == 'Release' OR '$(Configuration)' == 'FREE'">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Remove="ScriptHosts.json" Condition="'$(Configuration)' == 'Debug' OR '$(Configuration)' == 'DEBUG_FREE'" />
+		<None Remove="Routes.json" Condition="'$(Configuration)' == 'Debug' OR '$(Configuration)' == 'DEBUG_FREE'" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Avalonia" />
+		<PackageReference Include="Avalonia.Controls.ColorPicker" />
+		<PackageReference Include="Avalonia.Controls.DataGrid" />
+		<PackageReference Include="Avalonia.Themes.Fluent" />
+		<PackageReference Include="Avalonia.Fonts.Inter" />
+		<!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
+		<PackageReference Include="AvaloniaEdit.TextMate" />
+		<PackageReference Include="CommunityToolkit.Mvvm" />
+		<ProjectReference Include="..\..\CrossExchange\CrossExchange.Crypto\CrossExchange.Crypto.csproj" />
+		<ProjectReference Include="..\..\CrossExchange.WebAPI\CrossExchange.WebAPI.Shared.Clients\CrossExchange.WebAPI.Shared.Clients.csproj" />
+		<PackageReference Include="Dock.Avalonia" />
+		<PackageReference Include="Dock.Model.Avalonia" />
+		<PackageReference Include="Dock.Model.Mvvm" />
+		<PackageReference Include="Dock.Serializer" />
+		<ProjectReference Include="..\..\Doyen.gRPC\Doyen.Interop\Doyen.Interop.csproj" />
+		<PackageReference Include="EncryptedApp.Common" />
+		<PackageReference Include="Grpc.Net.Client" />
+		<PackageReference Include="Markdown.Avalonia" />
+		<PackageReference Include="Material.Icons.Avalonia" />
+		<PackageReference Include="NAudio" />
+		<PackageReference Include="ScottPlot.Avalonia" />
+		<PackageReference Include="SequelFilter" />
+		<PackageReference Include="Serilog.Sinks.File" />
+		<PackageReference Include="SukiUI" />
+		<PackageReference Include="SukiUI.Dock" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\Doyen.Backtester\Doyen.Backtester\Doyen.Backtester.csproj" />
+	  <ProjectReference Include="..\..\Doyen.SimClient\Doyen.SimClient.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="CrossExchange.Doyen.Test" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<AvaloniaResource Update="Assets\icon.ico">
+			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</AvaloniaResource>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="Views\Backtesting\BacktestManagerView.axaml.cs">
+	    <DependentUpon>BacktestManagerView.axaml</DependentUpon>
+	  </Compile>
+	</ItemGroup>
+</Project>

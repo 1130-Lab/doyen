@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "CrossExchange.Test.Profiler": {
+      "commandName": "Project",
+      "nativeDebugging": false
+    }
+  }
+}

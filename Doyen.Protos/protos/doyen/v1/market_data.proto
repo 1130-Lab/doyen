@@ -1,0 +1,140 @@
+// Copyright 2026 1130 Lab, LLC
+// SPDX-License-Identifier: Apache-2.0
+
+syntax = "proto3";
+
+package doyen.v1;
+
+option csharp_namespace = "Doyen.Protos.V1";
+
+import "doyen/v1/common.proto";
+
+// Market data as seen by the simulator. Prices here are the prices orders fill against,
+// so clients should use this feed rather than connecting to the venue directly.
+service MarketDataService {
+  rpc ListInstruments(ListInstrumentsRequest) returns (ListInstrumentsResponse);
+  rpc GetCandles(GetCandlesRequest) returns (GetCandlesResponse);
+  rpc GetOrderBook(GetOrderBookRequest) returns (OrderBook);
+
+  // One stream per client; send multiple symbols/channels in one request.
+  rpc StreamMarketData(StreamMarketDataRequest) returns (stream MarketDataEvent);
+}
+
+message Instrument {
+  Venue venue = 1;
+  string symbol = 2;          // Instrument id: "BTCUSDT", "KRAKEN:BTC/USD"
+  string base_asset = 3;      // "BTC"
+  string quote_asset = 4;     // "USDT"
+  string margin_asset = 5;    // "USDT"
+  string tick_size = 6;
+  string step_size = 7;       // Quantity increment.
+  string min_qty = 8;
+  string min_notional = 9;
+  int32 max_leverage = 10;    // Firm-imposed cap, may be lower than the venue's. 1 for spot.
+  string maker_fee_rate = 11; // e.g. "0.0002"
+  string taker_fee_rate = 12;
+  bool tradable = 13;
+  InstrumentKind kind = 14;
+}
+
+message ListInstrumentsRequest {
+  Venue venue = 1; // Unspecified = all.
+}
+
+message ListInstrumentsResponse {
+  repeated Instrument instruments = 1;
+}
+
+message Candle {
+  string symbol = 1;
+  Interval interval = 2;
+  int64 open_time_ns = 3;
+  string open = 4;
+  string high = 5;
+  string low = 6;
+  string close = 7;
+  string volume = 8;
+  bool closed = 9; // False while the candle is still forming.
+}
+
+message GetCandlesRequest {
+  string symbol = 1;
+  Interval interval = 2;
+  int64 start_ns = 3;
+  int64 end_ns = 4;
+  int32 limit = 5;
+}
+
+message GetCandlesResponse {
+  repeated Candle candles = 1;
+}
+
+message BookLevel {
+  string price = 1;
+  string qty = 2;
+}
+
+message OrderBook {
+  string symbol = 1;
+  repeated BookLevel bids = 2; // Best first.
+  repeated BookLevel asks = 3; // Best first.
+  uint64 sequence = 4;
+  int64 ts_ns = 5;
+}
+
+message GetOrderBookRequest {
+  string symbol = 1;
+  int32 depth = 2; // 0 = server default.
+}
+
+message BookTicker {
+  string symbol = 1;
+  string bid_price = 2;
+  string bid_qty = 3;
+  string ask_price = 4;
+  string ask_qty = 5;
+  int64 ts_ns = 6;
+}
+
+message Trade {
+  string symbol = 1;
+  string price = 2;
+  string qty = 3;
+  Side aggressor_side = 4;
+  int64 ts_ns = 5;
+}
+
+message MarkPrice {
+  string symbol = 1;
+  string price = 2;            // Mark price.
+  string index_price = 3;
+  string funding_rate = 4;
+  int64 next_funding_ns = 5;
+  int64 ts_ns = 6;
+}
+
+enum MarketDataChannel {
+  MARKET_DATA_CHANNEL_UNSPECIFIED = 0;
+  MARKET_DATA_CHANNEL_BOOK_TICKER = 1;
+  MARKET_DATA_CHANNEL_ORDER_BOOK = 2; // Full snapshot each update, depth per request.
+  MARKET_DATA_CHANNEL_TRADES = 3;
+  MARKET_DATA_CHANNEL_MARK_PRICE = 4;
+  MARKET_DATA_CHANNEL_CANDLES = 5;
+}
+
+message StreamMarketDataRequest {
+  repeated string symbols = 1;
+  repeated MarketDataChannel channels = 2;
+  int32 book_depth = 3;       // For ORDER_BOOK.
+  Interval candle_interval = 4; // For CANDLES.
+}
+
+message MarketDataEvent {
+  oneof event {
+    BookTicker book_ticker = 1;
+    OrderBook order_book = 2;
+    Trade trade = 3;
+    MarkPrice mark_price = 4;
+    Candle candle = 5;
+  }
+}

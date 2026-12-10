@@ -1,0 +1,32 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+             x:Class="CrossExchange.Doyen.Views.HotKeySettingControlView"
+			 x:DataType="vm:HotKeyControlViewModel">
+	<UserControl.DataContext>
+		<vm:HotKeyControlViewModel/>
+	</UserControl.DataContext>
+	<Grid ToolTip.Tip="{Binding HotKeyDescription}">
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="200" />
+			<ColumnDefinition Width="Auto" />
+			<ColumnDefinition Width="Auto" />
+			<ColumnDefinition Width="Auto" />
+		</Grid.ColumnDefinitions>
+		<Label Grid.Column="0" Margin="10" VerticalAlignment="Center" FontSize="16" Content="{Binding HotKeyName}" ToolTip.Tip="{Binding HotKeyDescription}" />
+		<StackPanel Orientation="Horizontal" Grid.Column="1" Margin="10">
+			<StackPanel Margin="10" >
+				<Label>Modifier</Label>
+				<ComboBox IsTextSearchEnabled="True" MaxHeight="36" ItemsSource="{Binding HotKeyModifiers}" SelectedItem="{Binding HotKeyModifierSelected}" Width="120" />
+			</StackPanel>
+			<Label Margin="10,26,10,10" VerticalAlignment="Center" FontSize="16">+</Label>
+			<StackPanel Margin="10" >
+				<Label>Key</Label>
+				<ComboBox IsTextSearchEnabled="True" MaxHeight="36" ItemsSource="{Binding HotKeys}" SelectedItem="{Binding HotKeySelected}" Width="120" />
+			</StackPanel>
+		</StackPanel>
+		<Button Grid.Column="4" MaxHeight="36" IsEnabled="{Binding HasChanges}" Command="{Binding SaveHotkeyCommand}" Width="120" Margin="10">Save</Button>
+	</Grid>
+</UserControl>

@@ -1,0 +1,101 @@
+// Copyright 2026 1130 Lab, LLC
+// SPDX-License-Identifier: Apache-2.0
+
+syntax = "proto3";
+
+package doyen.v1;
+
+option csharp_namespace = "Doyen.Protos.V1";
+
+// Conventions used across all Doyen services:
+//  - Prices, quantities and money are decimal strings (e.g. "64250.10") to avoid float rounding.
+//  - Timestamps are int64 Unix epoch nanoseconds, field suffix `_ns`.
+//  - Symbols are opaque instrument ids, unique across venues. Binance USD-M perps use the native symbol
+//    ("BTCUSDT"); other venues are prefixed with the venue and keep the venue-native pair
+//    ("KRAKEN:BTC/USD", "COINBASE:BTC-USD", "CRYPTOCOM:BTC_USD"). Use Instrument for base/quote/venue.
+//  - Auth: JWT in the `authorization: Bearer <token>` metadata header.
+//  - Every trading/account call is scoped to an `account_id`; one user can hold many challenge accounts.
+
+enum Venue {
+  VENUE_UNSPECIFIED = 0;
+  VENUE_BINANCE_USDM = 1; // Binance USD-M perpetual futures
+  VENUE_KRAKEN = 2;       // Kraken spot
+  VENUE_COINBASE = 3;     // Coinbase Advanced Trade spot
+  VENUE_CRYPTO_COM = 4;   // Crypto.com Exchange spot
+}
+
+enum InstrumentKind {
+  INSTRUMENT_KIND_UNSPECIFIED = 0;
+  INSTRUMENT_KIND_PERPETUAL = 1; // Leverage, shorting, funding.
+  INSTRUMENT_KIND_SPOT = 2;      // Long-only holdings paid in full: no leverage, no shorting, no funding.
+}
+
+enum Side {
+  SIDE_UNSPECIFIED = 0;
+  SIDE_BUY = 1;
+  SIDE_SELL = 2;
+}
+
+enum OrderType {
+  ORDER_TYPE_UNSPECIFIED = 0;
+  ORDER_TYPE_MARKET = 1;
+  ORDER_TYPE_LIMIT = 2;
+  ORDER_TYPE_STOP_MARKET = 3;
+  ORDER_TYPE_STOP_LIMIT = 4;
+  ORDER_TYPE_TAKE_PROFIT_MARKET = 5;
+  ORDER_TYPE_TAKE_PROFIT_LIMIT = 6;
+}
+
+enum TimeInForce {
+  TIME_IN_FORCE_UNSPECIFIED = 0; // Treated as GTC for limit orders.
+  TIME_IN_FORCE_GTC = 1;
+  TIME_IN_FORCE_IOC = 2;
+  TIME_IN_FORCE_FOK = 3;
+  TIME_IN_FORCE_POST_ONLY = 4; // Rejected if it would take liquidity.
+}
+
+enum OrderStatus {
+  ORDER_STATUS_UNSPECIFIED = 0;
+  ORDER_STATUS_PENDING_NEW = 1;
+  ORDER_STATUS_NEW = 2;
+  ORDER_STATUS_PARTIALLY_FILLED = 3;
+  ORDER_STATUS_FILLED = 4;
+  ORDER_STATUS_PENDING_CANCEL = 5;
+  ORDER_STATUS_CANCELED = 6;
+  ORDER_STATUS_REJECTED = 7;
+  ORDER_STATUS_EXPIRED = 8;
+}
+
+enum Liquidity {
+  LIQUIDITY_UNSPECIFIED = 0;
+  LIQUIDITY_MAKER = 1;
+  LIQUIDITY_TAKER = 2;
+}
+
+enum MarginMode {
+  MARGIN_MODE_UNSPECIFIED = 0;
+  MARGIN_MODE_CROSS = 1;
+  MARGIN_MODE_ISOLATED = 2;
+}
+
+enum Interval {
+  INTERVAL_UNSPECIFIED = 0;
+  INTERVAL_MINUTE_1 = 1;
+  INTERVAL_MINUTE_5 = 2;
+  INTERVAL_MINUTE_15 = 3;
+  INTERVAL_HOUR_1 = 4;
+  INTERVAL_HOUR_4 = 5;
+  INTERVAL_DAY_1 = 6;
+}
+
+// Paging for history queries. Results are newest first.
+message PageRequest {
+  int32 limit = 1;        // Server caps this; 0 = server default.
+  string cursor = 2;      // Opaque; from previous PageResponse.next_cursor.
+  int64 start_ns = 3;     // Optional inclusive lower bound.
+  int64 end_ns = 4;       // Optional exclusive upper bound.
+}
+
+message PageResponse {
+  string next_cursor = 1; // Empty when no more results.
+}

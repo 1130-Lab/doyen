@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>CrossExchange.WebAPI.Shared.Clients</PackageId>
+    <Version>1.0.5.3</Version>
+    <Authors>Michael McCabe</Authors>
+    <Company>1130 Lab</Company>
+    <Product>CrossExchange.WebAPI.Shared.Clients</Product>
+    <Description>Shared hub clients CrossExchange WebAPIs</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CrossExchange.WebAPI.Shared\CrossExchange.WebAPI.Shared.csproj" />
+  </ItemGroup>
+</Project>

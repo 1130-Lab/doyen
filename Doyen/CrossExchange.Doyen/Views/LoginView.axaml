@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels;assembly=CrossExchange.Doyen"
+             xmlns:view="clr-namespace:CrossExchange.Doyen.Views"
+             xmlns:suki="https://github.com/kikipoulet/SukiUI"
+			 Width="480" Height="480"
+             x:Class="CrossExchange.Doyen.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+	<UserControl.Styles>
+		<Style Selector="Button.login-button">
+			<Setter Property="VerticalAlignment" Value="Center" />
+			<Setter Property="HorizontalAlignment" Value="Center" />
+			<Setter Property="suki:ButtonExtensions.ShowProgress" Value="{Binding Loading}" />
+		</Style>
+	</UserControl.Styles>
+	<Grid MaxWidth="512" MaxHeight="512">
+		<StackPanel>
+			<Image Source="avares://CrossExchange.Doyen/Assets/doyen-logo.png" Width="128" HorizontalAlignment="Center"/>
+			<view:DoyenLinkButton LinkText="{Binding DoyenApplicationName}" LinkUrl="https://doyentrading.com" />
+			<StackPanel Margin="20">
+				<Label FontSize="{Binding NormalFontSize}">Username</Label>
+				<TextBox FontSize="{Binding NormalFontSize}" Text="{Binding UsernameText}" />
+				<Label FontSize="{Binding NormalFontSize}">Password</Label>
+				<TextBox FontSize="{Binding NormalFontSize}" Text="{Binding PasswordText}" PasswordChar="*"/>
+				<Button FontSize="{Binding NormalFontSize}" Command="{Binding LoginCommand}" Content="Login" Classes="login-button"/>
+				<Label FontSize="{Binding NormalFontSize}" Content="{Binding CurrentlyLoadingMessage}" IsVisible="{Binding Loading}" />
+				<ProgressBar IsVisible="{Binding Loading}" IsIndeterminate="True" />
+			</StackPanel>
+			<Grid Margin="20">
+				<view:DoyenLinkButton LinkText="Create Account" LinkUrl="https://doyentrading.com/login"
+									  HorizontalAlignment="Left"/>
+				<view:DoyenLinkButton LinkText="Forgot Password" LinkUrl="https://doyentrading.com/forgot-password" HorizontalAlignment="Right" />
+			</Grid>
+		</StackPanel>
+	</Grid>
+</UserControl>

@@ -1,0 +1,412 @@
+﻿syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+import "common.proto";
+
+option csharp_namespace = "Doyen.gRPC.Algorithms";
+
+package algos;
+
+// Services
+service AlgorithmServer {
+	// Management services (Doyen -> your script)
+	rpc InitializeAlgorithm(InitializeAlgorithmRequest) returns (InitializeAlgorithmResponse);
+	rpc StartAlgorithm(StartAlgorithmRequest) returns (StartAlgorithmResponse);
+	rpc PauseAlgorithm(PauseAlgorithmRequest) returns (PauseAlgorithmResponse);
+	rpc ResumeAlgorithm(ResumeAlgorithmRequest) returns (ResumeAlgorithmResponse);
+	// This can be called from your script -> Doyen for emergency stops.
+	// When an algorithm is stopped, data and orders are no longer processed.
+	// You will have to cancel any existing orders from Doyen.
+	rpc StopAlgorithm(StopAlgorithmRequest) returns (StopAlgorithmResponse);
+
+	// Algorithm discovery services (Doyen -> your script)
+	rpc ListAvailableAlgorithms(ListAvailableAlgorithmsRequest) returns (ListAvailableAlgorithmsResponse);
+	rpc ListRunningAlgorithms(ListRunningAlgorithmsRequest) returns (ListRunningAlgorithmsResponse);
+
+	// Order management services (your script -> Doyen)
+	rpc SendOrder(SendOrderRequest) returns (SendOrderResponse);
+	rpc CancelOrder(CancelOrderRequest) returns (CancelOrderResponse);
+	rpc OrderStatus(OrderStatusRequest) returns (OrderStatusResponse);
+	rpc GetAllOrders(GetAllOrdersRequest) returns (GetAllOrdersResponse);
+	
+	// Data output (Doyen -> your script)
+	rpc TradeData(TradeMessage) returns (TradeAck);
+	rpc CandlestickData(CandlestickMessage) returns (CandlestickAck);
+	rpc DepthOfBookData(DepthOfBookMessage) returns (DepthOfBookAck);
+	rpc OrderStatusUpdate(OrderStatusUpdateMessage) returns (OrderStatusUpdateAck);
+
+	// Data input (your script -> Doyen))
+	rpc SubscribeSymbol(SymbolDataRequest) returns (SymbolDataResponse);
+	rpc AccountBalance(AccountBalanceRequest) returns (AccountBalanceResponse);
+}
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+Messages					
+
+Messages for managing an algorithm.
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+// Messages first, then services
+// Initialization message from Doyen to the indicator script. 
+message InitializeAlgorithmRequest {
+	string algoId = 1; // Algo identifier
+	string name = 2;
+}
+
+// The initialization response message from the indicator script to Doyen.
+// If you wish to show an options panel, set hasOptionsPanel to true and provide a json object to be decoded into the options panel.
+message InitializeAlgorithmResponse {
+	string algoId = 1; // Algo identifier
+	bool success = 2;
+	string reason = 3; // If the initialization failed, include a reason for the user to see.
+	bool listenDepthOfBook = 4; // If true, the indicator will receive depth of book data.
+	bool listenTrades = 5; // If true, the indicator will receive trade data.
+	bool listenCandlesticks = 6; // If true, the indicator will receive candlestick data.
+	bool hasOptionsPanel = 7; // Whether the algorithm has configuration options
+	string optionsSchema = 8; // JSON schema for options (if hasOptionsPanel is true)
+	string optionsJsonDataRequest = 100; // JSON data for the options panel
+}
+
+// Doyen has received the initialization response and the options data of the user is included.
+message StartAlgorithmRequest {
+	string algoId = 1; // Algo identifier
+	string optionsJsonDataResponse = 200;
+}
+
+// Tell Doyen you are ready to start receiving data.
+message StartAlgorithmResponse {
+	string algoId = 1; // Algo identifier
+	bool success = 2; // Indicates if the indicator started successfully
+	string reason = 3; // If the indicator failed to start, include a reason for the user to see.
+}
+
+// Pause the algorithm. It will still receive data and orders may still be cancelled but it will not be permitted to send orders.
+message PauseAlgorithmRequest {
+	string algoId = 1; // Algo identifier
+}
+
+message PauseAlgorithmResponse {
+	string algoId = 1; // Algo identifier
+	bool success = 2; // Indicates if the indicator stopped successfully
+	string reason = 3; // If the indicator failed to stop, include a reason for the user to see.
+}
+
+message ResumeAlgorithmRequest {
+	string algoId = 1; // Algo identifier
+}
+
+message ResumeAlgorithmResponse {
+	string algoId = 1; // Algo identifier
+	bool success = 2; // Indicates if the indicator stopped successfully
+	string reason = 3; // If the indicator failed to stop, include a reason for the user to see.
+}
+
+message StopAlgorithmRequest {
+	string algoId = 1; // Algo identifier
+}
+
+message StopAlgorithmResponse {
+	string algoId = 1; // Algo identifier
+	bool success = 2; // Indicates if the indicator stopped successfully
+	string reason = 3; // If the indicator failed to stop, include a reason for the user to see.
+}
+
+// Request to list all available algorithms that can be initialized
+message ListAvailableAlgorithmsRequest {
+	// Optional filter to search for specific algorithm names
+	string nameFilter = 1;
+}
+
+// Response containing the list of available algorithms
+message ListAvailableAlgorithmsResponse {
+	bool success = 1; // Indicates if the request was successful
+	string reason = 2; // If the request failed, include a reason for the user to see.
+	repeated AlgorithmInfo algorithms = 3; // List of available algorithms
+}
+
+message ListRunningAlgorithmsRequest {
+	// Optional filter to search for specific algorithm names
+	string nameFilter = 1;
+}
+
+message ListRunningAlgorithmsResponse {
+	bool success = 1; // Indicates if the request was successful
+	string reason = 2; // If the request failed, include a reason for the user to see.
+	repeated RunningAlgorithmInfo algorithms = 3; // List of running algorithms
+}
+
+// Information about an available algorithm
+message AlgorithmInfo {
+	string name = 1; // Algorithm name (used for initialization)
+	string displayName = 2; // Human-readable display name
+	string description = 3; // Algorithm description
+	string version = 4; // Algorithm version
+	string author = 5; // Algorithm author
+	repeated string tags = 6; // Tags/categories for the algorithm
+	bool hasOptionsPanel = 7; // Whether the algorithm has configuration options
+	string optionsSchema = 8; // JSON schema for options (if hasOptionsPanel is true)
+}
+
+message RunningAlgorithmInfo {
+	AlgorithmInfo info = 1;
+	string algoId = 2;
+	string configuration = 3;
+}
+
+message SymbolDataRequest {
+	string algoId = 1; // Algo identifier
+	string symbol = 2; // The symbol to request data for
+	// The exchange where the symbol is traded
+	common.DoyenExchange exchange = 3; 
+	// If true, Doyen will send historical data as data messages described below from the exchange's REST API for that symbol based on your listen options from InitializeAlgorithmResponse before streaming data.
+	bool getHistorical = 4; 
+	// The number of levels (current limit is 5) to request for the depth of book data (if listenDepthOfBook is false this is ignored)
+	int32 depthOfBookLevels = 50; 
+	// The timeframe the candlestick data (if listenCandles is false this is ignored)
+	common.Timeframe candlesTimeframe = 51; 
+}
+
+message SymbolDataResponse {
+	string algoId = 1; // Algo identifier
+	string symbol = 2; // The symbol that was requested
+	bool success = 3; // Indicates if the request was successful
+	string reason = 4; // If the request failed, include a reason for the user to see.
+}
+
+message AccountBalanceRequest {
+	string algoId = 1; // Algo identifier
+	common.DoyenExchange exchange = 2; 
+	string symbol = 3; // The symbol pair to request data for
+}
+
+message AccountBalanceResponse {
+	string algoId = 1; // Algo identifier
+	common.DoyenExchange exchange = 2; 
+	string symbol = 3; // Optionally the symbol pair to request data for
+	double baseBalance = 4; // The account balance for the specified symbol
+	double quoteBalance = 5; // The account balance for the specified symbol
+}
+
+message OrderStatusRequest {
+	string algoId = 1; // Algo identifier
+	string orderId = 2; // The ID of the order to query
+	common.DoyenExchange exchange = 3; // The exchange where the order was placed
+	bool simulated = 100; // If true, query simulated order status
+}
+
+message OrderStatusResponse {
+	string algoId = 1; // Algo identifier
+	string orderId = 2; // The ID of the order
+	bool success = 3; // Indicates if the request was successful
+	string reason = 4; // If the request failed, include a reason
+	OrderStatus status = 5; // The current status of the order
+	double filledQuantity = 6; // The quantity that has been filled so far
+	double remainingQuantity = 7; // The quantity that is still remaining
+	google.protobuf.Timestamp timestamp = 8; // The timestamp of the status
+	common.DoyenExchange exchange = 9; // The exchange where the order was placed
+	bool simulated = 100; // If true, this is a simulated order
+}
+
+message GetAllOrdersRequest {
+	string algoId = 1; // Algo identifier
+	common.DoyenExchange exchange = 2; // The exchange to query orders for
+	bool simulated = 100; // If true, query simulated orders
+}
+
+message GetAllOrdersResponse {
+	string algoId = 1; // Algo identifier
+	bool success = 2; // Indicates if the request was successful
+	string reason = 3; // If the request failed, include a reason
+	repeated OrderInfo orders = 4; // List of orders
+	common.DoyenExchange exchange = 5; // The exchange to query orders for
+	bool simulated = 100; // If true, these are simulated orders
+}
+
+// Information about a single order
+message OrderInfo {
+	string orderId = 1; // The ID of the order
+	string symbol = 2; // The symbol for the order
+	common.DoyenExchange exchange = 3; // The exchange where the order was placed
+	OrderType orderType = 4; // Type of the order
+	OrderSide orderSide = 5; // Side of the order
+	OrderStatus status = 6; // Current status of the order
+	double price = 7; // Order price
+	double quantity = 8; // Order quantity
+	double filledQuantity = 9; // Quantity that has been filled
+	double remainingQuantity = 10; // Quantity remaining
+	google.protobuf.Timestamp timestamp = 11; // Order timestamp
+	bool simulated = 100; // If true, this is a simulated order
+}
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+Orders
+
+Messages for managing an algorithm's orders.
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+
+message SendOrderRequest {
+	string algoId = 1; // Algo identifier
+	uint64 messageId = 2; // Unique identifier for the order request
+	string symbol = 3;
+	common.DoyenExchange exchange = 4;
+	double price = 5; // Price at which the order is placed
+	double quantity = 6;
+	OrderType orderType = 7; // Type of the order (market, limit, stop loss, etc.)
+	OrderSide orderSide = 8; // Buy to open or Sell to close are currently the only supported sides.
+	bool simulated = 100; // If true, the order is simulated and not sent to the exchange
+}
+
+message SendOrderResponse {
+	string algoId = 1; // Algo identifier
+	uint64 messageId = 2; // Unique identifier for the order request
+	string orderId = 3;
+	SendOrderResultCode result = 4;
+	string reason = 5; // If the order failed to be sent, include a reason for the user to see.
+}
+
+message CancelOrderRequest {
+	string algoId = 1; // Algo identifier
+	uint64 messageId = 2; // Unique identifier for the order request
+	string orderId = 3; // The ID of the order to cancel
+	common.DoyenExchange exchange = 4;
+	bool simulated = 100; // If true, the order is simulated and not sent to the exchange
+}
+
+message CancelOrderResponse {
+	string algoId = 1; // Algo identifier
+	uint64 messageId = 2; // Unique identifier for the order request
+	string orderId = 3; // The ID of the order that was cancelled
+	CancelOrderResultCode result = 4;
+	string reason = 5; // If the order failed to be cancelled, include a reason for the user to see.
+}
+
+// Message sent by Doyen to the algorithm script to update the status of an order.
+message OrderStatusUpdateMessage {
+	string algoId = 1; // Algo identifier
+	uint64 messageId = 2; // Unique identifier for the order request
+	string orderId = 3; // The ID of the order
+	google.protobuf.Timestamp timestamp = 4; // The timestamp of the update
+	OrderStatus status = 5; // The current status of the order
+	double filledQuantity = 6; // The quantity that has been filled so far
+	double remainingQuantity = 7; // The quantity that is still remaining
+	common.DoyenExchange exchange = 8; // The exchange where the order was placed
+	bool simulated = 100; // If true, the order is simulated and not sent to the exchange
+}
+
+message OrderStatusUpdateAck {
+	string algoId = 1; // Algo identifier
+	uint64 messageId = 2; // Unique identifier for the order request
+}
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+Data					
+
+Messages for data handling by an algorithm.
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+message BookLevel {
+	double price = 1;
+	double quantity = 2;
+	bool exists = 3; // Indicates if the book level exists (true) or is empty (false)
+}
+
+// The request message containing the text to analyze
+message DepthOfBookMessage {
+	uint64 id = 1; // Unique identifier for the depth of book data
+	string symbol = 2;
+	int64 timestamp = 3;
+	common.DoyenExchange exchange = 5;
+	repeated BookLevel bidLevels = 10; // Book levels for the order book
+	repeated BookLevel offerLevels = 11; // Book levels for the order book
+	bool historical = 100; // If true, this is historical depth of book data
+}
+
+message DepthOfBookAck {
+	uint64 id = 1; // Unique identifier for the depth of book data
+}
+
+// The request message containing the text to analyze
+message TradeMessage {
+	uint64 id = 1; // Unique identifier for the trade
+	string symbol = 2;
+	common.DoyenExchange exchange = 3;
+	google.protobuf.Timestamp timestamp = 4;
+	double price = 10;
+	double quantity = 11;
+	TradeSide side = 12; // Bid or Offer
+	bool historical = 100; // If true, this is historical trade data
+}
+
+message TradeAck {
+	uint64 id = 1; // Unique identifier for the trade
+}
+
+message CandlestickMessage {
+	uint64 id = 1; // Unique identifier for the candlestick
+	string symbol = 2;
+	common.DoyenExchange exchange = 3;
+	common.DoyenCandlestick candlestick = 10; // The candlestick data
+}
+
+message CandlestickAck {
+	uint64 id = 1; // Unique identifier for the candlestick
+}
+
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+Enums					
+
+Enums for algos.proto
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+enum OrderType {
+	ORDER_TYPE_UNKNOWN = 0;
+	ORDER_TYPE_MARKET = 1; // Market order
+	ORDER_TYPE_LIMIT = 2; // Limit order
+	ORDER_TYPE_STOP_LOSS = 3; // Stop loss order
+	ORDER_TYPE_STOP_LIMIT = 4; // Stop limit order
+} 
+
+enum OrderSide {
+	ORDER_SIDE_UNKNOWN = 0;
+	ORDER_SIDE_BUY_OPEN = 1; // Buy order
+	ORDER_SIDE_SELL_CLOSE = 2; // Sell order
+}
+
+enum TradeSide {
+	TRADE_SIDE_UNKNOWN = 0;
+	TRADE_SIDE_BID = 1;
+	TRADE_SIDE_OFFER = 2;
+}
+
+enum OrderStatus
+{
+	ORDER_STATUS_UNKNOWN = 0;
+	ORDER_STATUS_OPENING = 1; // This status is for client-side order managementonly. The server will not provide this status.
+	ORDER_STATUS_OPEN = 2;
+	ORDER_STATUS_PARTIAL_FILLED = 3;
+	ORDER_STATUS_FILLED = 4;
+	ORDER_STATUS_CANCELLING = 5; // This status is for client-side order management. The server will not provide this status.
+	ORDER_STATUS_CANCELLED = 6;
+	ORDER_STATUS_REJECTED = 7;
+	ORDER_STATUS_EXPIRED = 8;
+}
+
+enum SendOrderResultCode
+{
+	ORDER_RESULT_UNKNOWN = 0;
+	ORDER_RESULT_SUCCESS = 1;
+	ORDER_RESULT_INSUFFICIENT_BALANCE = 2;
+	ORDER_RESULT_UNKNOWN_ERROR = 3;
+	ORDER_RESULT_INVALID_ORDER_PARAMETERS = 4;
+	ORDER_RESULT_EXCHANGE_REJECTED = 5;
+}
+
+enum CancelOrderResultCode
+{
+	CANCEL_ORDER_RESULT_UNKNOWN = 0;
+	CANCEL_ORDER_RESULT_SUCCESS = 1;
+	CANCEL_ORDER_RESULT_ORDER_NOT_FOUND = 2;
+	CANCEL_ORDER_RESULT_UNKNOWN_ERROR = 3;
+	CANCEL_ORDER_RESULT_EXCHANGE_REJECTED = 4;
+}

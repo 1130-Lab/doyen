@@ -1,0 +1,99 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels;assembly=CrossExchange.Doyen"
+             xmlns:view="clr-namespace:CrossExchange.Doyen.Views"
+			 xmlns:md="clr-namespace:Markdown.Avalonia;assembly=Markdown.Avalonia"
+			 xmlns:suki="clr-namespace:SukiUI.Controls;assembly=SukiUI"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.DoyenLandingPageView"
+			 x:DataType="vm:DoyenLandingPageViewModel">
+	<ScrollViewer>
+		<StackPanel Margin="10">
+			<TextBlock FontSize="{Binding LargeFontSize}">
+				Welcome to Doyen
+			</TextBlock>
+			<TextBlock Margin="0,0,0,10" FontSize="{Binding NormalFontSize}">
+				The ultimate cryptocurrency trading application. If you're new or need a refresher, check out the User Manual below.
+			</TextBlock>
+			<Expander ExpandDirection="Down" Header="User Manual" IsExpanded="False">
+				<suki:GlassCard Margin="10">
+					<StackPanel>
+						<TextBlock FontSize="{Binding LargeFontSize}">Guides</TextBlock>
+						<Grid>
+							<Grid.RowDefinitions>
+								<RowDefinition Height="*"/>
+								<RowDefinition Height="*"/>
+								<RowDefinition Height="*"/>
+								<RowDefinition Height="*"/>
+								<RowDefinition Height="*"/>
+							</Grid.RowDefinitions>
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="Auto"/>
+								<ColumnDefinition Width="*"/>
+							</Grid.ColumnDefinitions>
+							<!-- Depth of Book -->
+							<view:DoyenLinkButton Grid.Column="0" LinkText="Depth of Book" LinkUrl="{Binding DepthOfBookGuidePage}" HorizontalAlignment="Left" />
+							<TextBlock Grid.Column="1" FontSize="{Binding NormalFontSize}" VerticalAlignment="Center">
+								Learn what a Depth of Book is and how to customize it within Doyen.
+							</TextBlock>
+							<!-- Filters -->
+							<view:DoyenLinkButton Grid.Column="0" Grid.Row="1" LinkText="Filters" LinkUrl="{Binding FiltersGuidePage}" HorizontalAlignment="Left" />
+							<TextBlock Grid.Column="1" Grid.Row="1" FontSize="{Binding NormalFontSize}" VerticalAlignment="Center">
+								Learn how to use Filters in any of Doyen's grids.
+							</TextBlock>
+							<!-- Charts -->
+							<view:DoyenLinkButton Grid.Column="0" Grid.Row="2" LinkText="Charts" LinkUrl="{Binding ChartsGuidePage}" HorizontalAlignment="Left" />
+							<TextBlock Grid.Column="1" Grid.Row="2" FontSize="{Binding NormalFontSize}" VerticalAlignment="Center">
+								Everything you need to know about Charts -- from its specific hotkeys to adding and customizing indicators.
+						   </TextBlock>
+							<!-- Algorithms -->
+							<view:DoyenLinkButton Grid.Column="0" Grid.Row="3" LinkText="Algorithms" LinkUrl="{Binding AlgorithmsGuidePage}" HorizontalAlignment="Left" />
+							<TextBlock Grid.Column="1" Grid.Row="3" FontSize="{Binding NormalFontSize}" VerticalAlignment="Center">
+								A guide to the Algorithms menu found in Premium versions.
+							</TextBlock>
+							<!-- News Feed -->
+							<view:DoyenLinkButton Grid.Column="0" Grid.Row="4" LinkText="News Feed" LinkUrl="{Binding NewsFeedGuidePage}" HorizontalAlignment="Left" />
+							<TextBlock Grid.Column="1" Grid.Row="4" FontSize="{Binding NormalFontSize}" VerticalAlignment="Center">
+								A quick reference for filtering and utilizing the Premium version's AI-powered News Feed.
+							</TextBlock>
+						</Grid>
+					</StackPanel>
+				</suki:GlassCard>
+			</Expander>
+			<Expander ExpandDirection="Down" Header="Support" IsExpanded="False">
+				<suki:GlassCard Margin="10">
+					<StackPanel>
+						<TextBlock FontSize="{Binding NormalFontSize}" 
+								   Text="{Binding SupportName}" ToolTip.Tip="{Binding SupportDescription}"/>
+						<StackPanel Orientation="Horizontal">
+							<TextBlock FontSize="{Binding NormalFontSize}"  
+									   VerticalAlignment="Center" Text="Email: " FontWeight="Bold"/>
+							<TextBox FontSize="{Binding NormalFontSize}"  
+									 Text="{Binding SupportEmail}" IsReadOnly="True"/>
+						</StackPanel>
+						<StackPanel Orientation="Horizontal">
+							<TextBlock FontSize="{Binding NormalFontSize}"  
+									   VerticalAlignment="Center" Text="Phone: " FontWeight="Bold"/>
+							<TextBox FontSize="{Binding NormalFontSize}" 
+									 Text="{Binding SupportPhone}" IsReadOnly="True"/>
+						</StackPanel>
+						<CheckBox FontSize="{Binding NormalFontSize}"  
+								  IsChecked="{Binding SupportAvailable}" IsHitTestVisible="False" Content="Support Available" />
+						<DataGrid FontSize="{Binding NormalFontSize}"  
+								  ItemsSource="{Binding SupportSchedule}" AutoGenerateColumns="True" />
+					</StackPanel>
+				</suki:GlassCard>
+			</Expander>
+			<Expander ExpandDirection="Down" Header="Release Notes">
+				<suki:GlassCard Margin="10">
+					<StackPanel>
+						<TextBlock Text="{Binding ReleaseDate}" FontWeight="Bold"/>
+						<md:MarkdownScrollViewer Markdown="{Binding ReleaseNotes}" />
+					</StackPanel>
+				</suki:GlassCard>
+			</Expander>
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>

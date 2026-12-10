@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="using:CrossExchange.Doyen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.OrderHistoryView"
+			 x:DataType="vm:OrderHistoryViewModel">
+	<UserControl.DataContext>
+		<vm:OrderHistoryViewModel />
+	</UserControl.DataContext>
+	<Grid Name="grid_VisibleContent">
+		<DockPanel Name="OrderHistoryGridStackPanel">
+			<!-- Status bar: order count + load-more button -->
+			<DockPanel DockPanel.Dock="Bottom" Margin="4,2">
+				<Button DockPanel.Dock="Right"
+						Content="Load More"
+						Command="{Binding LoadMoreOrdersCommand}"
+						IsVisible="{Binding CanLoadMore}"
+						Margin="4,0,0,0" />
+				<TextBlock Text="{Binding OrdersShowingText}"
+						   VerticalAlignment="Center"
+						   FontSize="{Binding SmallFontSize}" />
+			</DockPanel>
+
+			<DataGrid Name="dg_OrderHistory" IsReadOnly="True" ItemsSource="{Binding HistoricalOrdersData}"
+					  CanUserReorderColumns="True" CanUserSortColumns="True" CanUserResizeColumns="True"
+					  AutoGenerateColumns="False">
+				<DataGrid.Columns>
+					<DataGridTextColumn Header="Exchange"   Binding="{Binding Exchange}" />
+					<DataGridTextColumn Header="Opened"     Binding="{Binding OrderTime}" />
+					<DataGridTextColumn Header="Updated"    Binding="{Binding LastUpdateTime}" />
+					<DataGridTextColumn Header="Order ID"   Binding="{Binding OrderId}" />
+					<DataGridTextColumn Header="Symbol"     Binding="{Binding Symbol}" />
+					<DataGridTextColumn Header="Side"       Binding="{Binding Side}" />
+					<DataGridTextColumn Header="Status"     Binding="{Binding Status}" />
+					<DataGridTextColumn Header="Price"      Binding="{Binding Price}" />
+					<DataGridTextColumn Header="Quantity"   Binding="{Binding Size}" />
+					<DataGridTextColumn Header="Filled"     Binding="{Binding Filled}" />
+					<DataGridTextColumn Header="Notional"   Binding="{Binding Value}" />
+					<DataGridTextColumn Header="Last Trade" Binding="{Binding LastTradeTime}" />
+					<DataGridTextColumn Header="Closed"     Binding="{Binding CompletedTime}" />
+				</DataGrid.Columns>
+			</DataGrid>
+		</DockPanel>
+	</Grid>
+</UserControl>

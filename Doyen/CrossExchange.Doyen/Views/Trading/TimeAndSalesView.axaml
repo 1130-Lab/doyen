@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.TimeAndSalesView"
+			 x:DataType="vm:TimeAndSalesViewModel">
+	<Grid Name="grid_VisibleContent">
+		<DockPanel Name="TimeAndSalesGridStackPanel">
+			<DataGrid Name="dg_TimeAndSales" ItemsSource="{Binding TimeAndSalesData}" 
+					  AutoGenerateColumns="False" 
+					  CanUserSortColumns="True" CanUserReorderColumns="True" CanUserResizeColumns="True">
+				<DataGrid.Columns>
+					<DataGridTextColumn Header="Timestamp" Binding="{Binding Timestamp}" />
+					<DataGridTextColumn Header="Exchange" Binding="{Binding Exchange}" />
+					<DataGridTextColumn Header="Price" Binding="{Binding Price}" />
+					<DataGridTextColumn Header="Size" Binding="{Binding Size}" />
+					<DataGridTextColumn Header="Notional" Binding="{Binding Notional}" />
+				</DataGrid.Columns>
+			</DataGrid>
+		</DockPanel>
+	</Grid>
+</UserControl>

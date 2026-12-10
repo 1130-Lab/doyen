@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:suki="https://github.com/kikipoulet/SukiUI"
+			 xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.AlgorithmStatusView"
+	         x:DataType="vm:AlgorithmStatusViewModel">
+	<Design.DataContext>
+		<vm:AlgorithmStatusViewModel/>
+	</Design.DataContext>
+	<ScrollViewer>
+		<DockPanel>
+			<suki:GlassCard DockPanel.Dock="Top">
+				<StackPanel>
+					<StackPanel Orientation="Horizontal">
+						<TextBlock FontSize="{Binding NormalFontSize}" FontWeight="Bold" Text="{Binding AlgorithmName}" />
+						<TextBlock FontSize="{Binding NormalFontSize}" Text=" (" />
+						<TextBlock FontSize="{Binding NormalFontSize}" Text="{Binding AlgorithmId}" />
+						<TextBlock FontSize="{Binding NormalFontSize}" Text=")" />
+					</StackPanel>
+					<StackPanel Orientation="Horizontal">
+						<TextBlock FontSize="{Binding SmallFontSize}" Width="200" Text="State: " FontWeight="Bold"/>
+						<TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding Status}"/>
+					</StackPanel>
+					<StackPanel Orientation="Horizontal">
+						<TextBlock FontSize="{Binding SmallFontSize}" Width="200" Text="Total Orders: " FontWeight="Bold"/>
+						<TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding TotalOrders}"/>
+					</StackPanel>
+					<StackPanel Margin="10,0,0,0">
+						<StackPanel Orientation="Horizontal">
+							<TextBlock FontSize="{Binding SmallFontSize}" Width="190" Text="Open: " />
+							<TextBlock FontSize="{Binding SmallFontSize}" Width="190" Text="{Binding OpenOrders}" />
+						</StackPanel>
+						<StackPanel Orientation="Horizontal">
+							<TextBlock FontSize="{Binding SmallFontSize}" Width="190" Text="Cancelled: " />
+							<TextBlock FontSize="{Binding SmallFontSize}" Width="190" Text="{Binding CancelledOrders}" />
+						</StackPanel>
+						<StackPanel Orientation="Horizontal">
+							<TextBlock FontSize="{Binding SmallFontSize}" Width="190" Text="Rejects: " />
+							<TextBlock FontSize="{Binding SmallFontSize}" Width="190" Text="{Binding RejectedOrders}" />
+						</StackPanel>
+					</StackPanel>
+					<StackPanel Orientation="Horizontal">
+						<TextBlock FontSize="{Binding SmallFontSize}" Width="200" Text="Total Trades: " FontWeight="Bold"/>
+						<TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding TotalTrades}"/>
+					</StackPanel>
+					<StackPanel Orientation="Horizontal">
+						<TextBlock FontSize="{Binding SmallFontSize}" Width="200" Text="Total Volume: " FontWeight="Bold"/>
+						<TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding TotalVolume}"/>
+					</StackPanel>
+				</StackPanel>
+			</suki:GlassCard>
+			<suki:GlassCard>
+				<StackPanel>
+					<TextBlock FontSize="{Binding NormalFontSize}">Subscriptions</TextBlock>
+					<DataGrid Name="dg_Subscriptions" MinHeight="120" ItemsSource="{Binding Subscriptions}" IsReadOnly="True" AutoGenerateColumns="False"
+					  CanUserSortColumns="True" CanUserReorderColumns="True" CanUserResizeColumns="True">
+						<DataGrid.Columns>
+							<DataGridTextColumn Header="Exchange" Binding="{Binding Exchange}" />
+							<DataGridTextColumn Header="Symbol" Binding="{Binding Symbol}" />
+							<DataGridTextColumn Header="Status" Binding="{Binding Status}" />
+						</DataGrid.Columns>
+					</DataGrid>
+					<TextBlock FontSize="{Binding NormalFontSize}">Orders</TextBlock>
+					<DataGrid Name="dg_Orders" MinHeight="120" ItemsSource="{Binding Orders}" IsReadOnly="True" AutoGenerateColumns="False"
+					  CanUserSortColumns="True" CanUserReorderColumns="True" CanUserResizeColumns="True">
+						<DataGrid.Columns>
+							<DataGridTextColumn Header="Exchange" Binding="{Binding Exchange}" />
+							<DataGridTextColumn Header="Opened" Binding="{Binding OrderTime}" />
+							<DataGridTextColumn Header="Order ID" Binding="{Binding OrderId}" />
+							<DataGridTextColumn Header="Symbol" Binding="{Binding Symbol}" />
+							<DataGridTextColumn Header="Side" Binding="{Binding Side}" />
+							<DataGridTextColumn Header="Status" Binding="{Binding Status}" />
+							<DataGridTextColumn Header="Price" Binding="{Binding Price}" />
+							<DataGridTextColumn Header="Quantity" Binding="{Binding Size}" />
+							<DataGridTextColumn Header="Filled" Binding="{Binding Filled}" />
+							<DataGridTextColumn Header="Notional" Binding="{Binding Value}" />
+						</DataGrid.Columns>
+					</DataGrid>
+				</StackPanel>
+			</suki:GlassCard>
+		</DockPanel>
+	</ScrollViewer>
+</UserControl>

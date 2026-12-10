@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:suki="https://github.com/kikipoulet/SukiUI"
+			 xmlns:view="clr-namespace:CrossExchange.Doyen.Views"
+			 xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+			 xmlns:md="clr-namespace:Markdown.Avalonia;assembly=Markdown.Avalonia"
+			 xmlns:material="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+			 MaxWidth="480"
+             x:Class="CrossExchange.Doyen.Views.DownloadView"
+			 x:DataType="vm:DownloadViewModel">
+	<UserControl.Styles>
+		<Style Selector="Button.install-button">
+			<Setter Property="VerticalAlignment" Value="Center" />
+			<Setter Property="HorizontalAlignment" Value="Center" />
+			<Setter Property="Width" Value="200" />
+			<Setter Property="suki:ButtonExtensions.ShowProgress" Value="{Binding Installing}" />
+		</Style>
+	</UserControl.Styles>
+	<suki:GlassCard Margin="5" HorizontalAlignment="Stretch">
+		<suki:GroupBox Header="{Binding DownloadTitle}">
+			<StackPanel Spacing="10">	
+				<StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+					<material:MaterialIcon Kind="{Binding PlatformIcon}"/>
+					<TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding PlatformName}" Margin="10,0,5,0"/>
+					<TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding ArchitectureName}" />
+				</StackPanel>
+				<Button HorizontalAlignment="Left" Classes="install-button" Command="{Binding DownloadFileCommand}">
+					<StackPanel Orientation="Horizontal" Spacing="5">
+						<material:MaterialIcon Kind="FileDownload" Width="{Binding SmallIconSize}" HorizontalAlignment="Center" />
+						<TextBlock FontSize="{Binding SmallFontSize}" Text="Download" />
+					</StackPanel>
+				</Button>
+				<TextBlock FontSize="{Binding NormalFontSize}" IsVisible="{Binding Installing}" Text="Downloading . . ." />
+				<ProgressBar IsVisible="{Binding Installing}" Value="{Binding DownloadProgress}" />
+				<Expander ExpandDirection="Down" Header="Description" IsExpanded="True">
+					<TextBlock FontSize="{Binding SmallFontSize}" Text="{Binding Description}" TextWrapping="Wrap" />
+				</Expander>
+				<Expander ExpandDirection="Down" Header="Release Notes" IsExpanded="True">
+					<suki:GlassCard>
+						<md:MarkdownScrollViewer Markdown="{Binding MarkdownNotes}" MaxHeight="200" />
+					</suki:GlassCard>
+				</Expander>
+			</StackPanel>
+		</suki:GroupBox>
+	</suki:GlassCard>
+</UserControl>

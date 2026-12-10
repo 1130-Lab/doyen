@@ -1,0 +1,12 @@
+{
+  "BaseApiUrl": "https://api.doyentrading.com",
+  "BaseApiVersion": "v1",
+  "BaseWebsiteUrl": "https://www.doyentrading.com",
+  "ApiRoutes": {
+    "NewsHub": "/newshub"
+  },
+  "WebRoutes": {
+    "Guide": "/guide",
+    "Manual": "/manual"
+  }
+}

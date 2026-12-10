@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Title>CrossExchange - Crypto</Title>
+    <Version>1.0.3.2</Version>
+    <Authors>Michael McCabe</Authors>
+    <Company>1130 Lab</Company>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CryptoCom.Net" />
+    <PackageReference Include="JKorf.Coinbase.Net" />
+    <PackageReference Include="jose-jwt" />
+    <PackageReference Include="Serilog" />
+    <PackageReference Include="Serilog.Sinks.File" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Settings\Config.json">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Json\Todo\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CrossExchange.Models\CrossExchange.Models.csproj" />
+  </ItemGroup>
+</Project>

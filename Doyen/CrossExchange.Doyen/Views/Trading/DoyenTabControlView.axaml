@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.DoyenTabControlView"
+			 x:DataType="vm:DoyenTabControlViewModel">
+	<UserControl.DataContext>
+		<vm:DoyenTabControlViewModel/>
+	</UserControl.DataContext>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="3"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
+		<WrapPanel x:Name="TabControlContainer" Orientation="Horizontal" Grid.Row="0"/>
+		<GridSplitter Grid.Row="1" />
+		<ContentControl Grid.Row="2" Content="{Binding CurrentContent}" />
+	</Grid>
+</UserControl>

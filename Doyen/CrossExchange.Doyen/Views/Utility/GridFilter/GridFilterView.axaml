@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:material="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+             xmlns:pgc="clr-namespace:Avalonia.PropertyGrid.Controls;assembly=Avalonia.PropertyGrid"
+             x:Class="CrossExchange.Doyen.GridFilterView"
+			 x:DataType="vm:GridFilterViewModel">
+	<ScrollViewer HorizontalScrollBarVisibility="Visible" VerticalScrollBarVisibility="Visible">
+		<DockPanel>
+			<Button DockPanel.Dock="Left" ToolTip.Tip="{Binding FilterButtonTooltip}" Command="{Binding ToggleFilterCommand}"
+					Padding="0" Margin="3,20,3,3" VerticalContentAlignment="Top" Background="Transparent" BorderBrush="Transparent" >
+				<material:MaterialIcon Width="{Binding SmallIconSize}" Kind="{Binding FilterButtonIcon}" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="0" Margin="0" />
+			</Button>
+			<StackPanel IsVisible="{Binding IsFilterVisible}" Margin="3,10,3,3">
+				<StackPanel Orientation="Horizontal">
+					<StackPanel Spacing="3" Orientation="Horizontal">
+						<Button FontSize="{Binding NormalFontSize}" Width="{Binding NormalButtonWidth}" Command="{Binding ApplyCommand}" Content="Apply"/>
+						<Button FontSize="{Binding NormalFontSize}" Width="{Binding NormalButtonWidth}" Command="{Binding ClearCommand}" Content="Clear"/>
+					</StackPanel>
+				</StackPanel>
+				<DockPanel>
+					<Button DockPanel.Dock="Right" Command="{Binding AddPropertyFilterCommand}" Margin="5" Padding="0" VerticalAlignment="Top" VerticalContentAlignment="Center" BorderThickness="0">
+						<material:MaterialIcon Width="{Binding NormalIconSize}" Kind="PlusBoxOutline"/>
+					</Button>
+					<AutoCompleteBox FontSize="{Binding NormalFontSize}" Height="{Binding NormalIconSize}" Text="{Binding PropertyName}" ItemsSource="{Binding PropertiesList}"
+									 Watermark="Add filter for . . ." />
+				</DockPanel>
+				<StackPanel Name="LogicGrid">
+
+				</StackPanel>
+			</StackPanel>
+		</DockPanel>
+	</ScrollViewer>
+</UserControl>

@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:icon="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+			 xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.AlgorithmListView"
+			 x:DataType="vm:AlgorithmListViewModel">
+	<DockPanel>
+		<DockPanel DockPanel.Dock="Top">
+			<Button DockPanel.Dock="Right" BorderThickness="0" Command="{Binding AddAlgorithmCommand}">
+				<icon:MaterialIcon Width="{Binding SmallIconSize}" Kind="Plus"/>
+			</Button>
+			<ComboBox ItemsSource="{Binding AlgorithmScriptList}" SelectedValue="{Binding SelectedAlgorithmScript}" 
+					  FontSize="{Binding NormalFontSize}"
+					  Margin="5,0,0,0" />
+		</DockPanel>
+		<DataGrid Name="grid_Algorithms" ItemsSource="{Binding Algorithms}" IsReadOnly="True"
+					  CanUserSortColumns="True" CanUserReorderColumns="True" CanUserResizeColumns="True">
+			<DataGrid.Columns>
+				<DataGridTextColumn Header="Id" Binding="{Binding Id}"/>
+				<DataGridTextColumn Header="Name" Binding="{Binding Name}"/>
+				<DataGridTextColumn Header="State" Binding="{Binding State}"/>
+			</DataGrid.Columns>
+		</DataGrid>
+	</DockPanel>
+</UserControl>

@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+			 xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+             x:Class="CrossExchange.Doyen.Views.OrderEntryView"
+			 x:DataType="vm:OrderEntryViewModel">
+	<ScrollViewer>
+		<StackPanel>
+			<StackPanel Orientation="Horizontal">
+				<Label FontSize="{Binding NormalFontSize}"
+					Content="Midpoint Price: "/>
+				<Label FontSize="{Binding NormalFontSize}"
+					Content="{Binding MarkPrice}"/>
+			</StackPanel>
+			<ProgressBar IsVisible="{Binding Loading}" IsIndeterminate="True" />
+			<WrapPanel>
+				<StackPanel>
+					<StackPanel Orientation="Horizontal" Spacing="5">
+						<StackPanel>
+							<Label FontSize="{Binding NormalFontSize}" Content="" />
+							<Button FontSize="{Binding NormalFontSize}" IsEnabled="{Binding CanSendOrder}" Command="{Binding BuyOrderCommand}">Buy</Button>
+						</StackPanel>
+						<StackPanel>
+							<Label FontSize="{Binding NormalFontSize}">Price</Label>
+							<NumericUpDown FontSize="{Binding NormalFontSize}"
+								Watermark="Price" Text="{Binding OrderPrice}" />
+						</StackPanel>
+						<StackPanel>
+							<Label FontSize="{Binding NormalFontSize}">Quantity</Label>
+							<NumericUpDown FontSize="{Binding NormalFontSize}" Watermark="Quantity" Text="{Binding OrderQuantity}" />
+						</StackPanel>
+						<StackPanel>
+							<Label FontSize="{Binding NormalFontSize}" Content="" />
+							<Button FontSize="{Binding NormalFontSize}" IsEnabled="{Binding CanSendOrder}" Command="{Binding SellOrderCommand}">Sell</Button>
+						</StackPanel>
+					</StackPanel>
+					<StackPanel Orientation="Horizontal">
+						<Label FontSize="{Binding NormalFontSize}" Content="Order Notional:"/>
+						<Label FontSize="{Binding NormalFontSize}" Content="{Binding OrderNotional}"/>
+					</StackPanel>
+				</StackPanel>
+				<StackPanel Orientation="Horizontal" Spacing="5">
+					<StackPanel>
+						<Label FontSize="{Binding NormalFontSize}">Order Type</Label>
+						<StackPanel Orientation="Horizontal">
+							<ComboBox FontSize="{Binding NormalFontSize}" ItemsSource="{Binding OrderTypes}" SelectedValue="{Binding CurrentOrderType}" />
+							<!--<CheckBox Command="{Binding IsPostOnly}">Post Only</CheckBox>-->
+						</StackPanel>
+					</StackPanel>
+					<StackPanel>
+						<Label FontSize="{Binding NormalFontSize}">Exchange</Label>
+						<ComboBox FontSize="{Binding NormalFontSize}" ItemsSource="{Binding Exchanges}" SelectedValue="{Binding CurrentExchange}"/>
+					</StackPanel>
+				</StackPanel>
+				<StackPanel Orientation="Horizontal" Spacing="5">
+					<StackPanel>
+						<Label FontSize="{Binding NormalFontSize}" Name="lbl_CurrentBaseBalance" Content="{Binding BaseSymbol}" />
+						<TextBox FontSize="{Binding NormalFontSize}" Name="txt_CurrentBaseBalance" PointerReleased="txt_PointerReleased_BaseBalance" MinWidth="120" IsReadOnly="True" VerticalAlignment="Center" Text="{Binding CurrentBaseBalance}" />
+					</StackPanel>
+					<StackPanel>
+						<Label FontSize="{Binding NormalFontSize}" Name="lbl_CurrentQuoteBalance" Content="{Binding QuoteSymbol}"/>
+						<TextBox FontSize="{Binding NormalFontSize}" Name="txt_CurrentQuoteBalance" PointerReleased="txt_PointerReleased_QuoteBalance" MinWidth="120" IsReadOnly="True" VerticalAlignment="Center" Text="{Binding CurrentQuoteBalance}" />
+					</StackPanel>
+				</StackPanel>
+			</WrapPanel>
+		</StackPanel>
+	</ScrollViewer>
+</UserControl>

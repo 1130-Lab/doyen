@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+			 xmlns:material="using:Material.Icons.Avalonia"
+			 xmlns:ScottPlot="clr-namespace:ScottPlot.Avalonia;assembly=ScottPlot.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="CrossExchange.Doyen.Views.DoyenChartView"
+             x:DataType="vm:DoyenChartViewModel">
+	<DockPanel>
+		<DockPanel.ContextMenu>			
+			<ContextMenu Name="cxt_ChartMenu">
+				<MenuItem Header="Add">
+					<MenuItem Header="Chart" Tag="AddChart" Click="MenuItem_Click"/>
+					<MenuItem Name="AddIndicatorContextMenu" Header="Indicator" />
+				</MenuItem>
+				<MenuItem Header="Remove" Tag="Remove">
+					<MenuItem Header="Chart" Tag="RemoveChart" Click="MenuItem_Click"/>
+					<MenuItem Name="RemoveIndicatorContextMenu" Header="Indicator"/>
+				</MenuItem>
+				<MenuItem Header="Reset View" Tag="ResetView" Click="MenuItem_Click"/>
+				<MenuItem Header="Rename" Tag="Rename" Click="MenuItem_Click"/>
+				<!--<MenuItem Header="Close" Tag="Close" Click="MenuItem_Click"/>-->
+			</ContextMenu>
+		</DockPanel.ContextMenu>
+		<Expander Header="Settings" IsExpanded="False" DockPanel.Dock="Top" ExpandDirection="Down" MaxHeight="120">
+			<DockPanel>
+				<StackPanel DockPanel.Dock="Left" Orientation="Horizontal">
+					<StackPanel>
+						<Label FontSize="{Binding NormalFontSize}">Exchange</Label>
+						<ComboBox FontSize="{Binding NormalFontSize}" MinWidth="150" ItemsSource="{Binding Exchanges}" SelectedItem="{Binding SelectedExchange}" />
+					</StackPanel>
+					<StackPanel>
+						<Label FontSize="{Binding NormalFontSize}">Timeframe</Label>
+						<ComboBox FontSize="{Binding NormalFontSize}" MinWidth="150" ItemsSource="{Binding Timeframes}" SelectedItem="{Binding SelectedTimeframe}"/>
+					</StackPanel>
+					<DockPanel>
+						<Label FontSize="{Binding NormalFontSize}" DockPanel.Dock="Top">Auto-scroll</Label>
+						<Button Command="{Binding ToggleAutoScrollCommand}" BorderThickness="0" DockPanel.Dock="Bottom" VerticalAlignment="Center">
+							<material:MaterialIcon Width="{Binding NormalIconSize}" 
+												   Kind="{Binding AutoScrollIcon}" 
+												   ToolTip.Tip="Toggle auto-scroll on/off." />
+						</Button>
+					</DockPanel>
+					<StackPanel>
+						<Label FontSize="{Binding NormalFontSize}">Indicators</Label>
+						<StackPanel Orientation="Horizontal">
+							<ComboBox FontSize="{Binding NormalFontSize}" MinWidth="150" ItemsSource="{Binding Indicators}" SelectedValue="{Binding SelectedIndicator}" />
+							<Button Command="{Binding AddIndicatorCommand}" Padding="0" BorderThickness="0">
+								<material:MaterialIcon Width="{Binding NormalIconSize}" Kind="Plus" ToolTip.Tip="Add Indicator" />
+							</Button>
+						</StackPanel>
+					</StackPanel>
+					<StackPanel Margin="10,0,0,0">
+						<Label FontSize="{Binding NormalFontSize}">Active Indicators</Label>
+						<ContentControl Content="{Binding ActiveIndicatorsControl}" DockPanel.Dock="Bottom" />
+					</StackPanel>
+				</StackPanel>
+			</DockPanel>
+		</Expander>
+		<ContentControl Name="chart_AvaPlot" Content="{Binding AvaPlot}" />	
+		</DockPanel>
+</UserControl>

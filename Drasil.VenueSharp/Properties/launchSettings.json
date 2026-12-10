@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Drasil.VenueSharp": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

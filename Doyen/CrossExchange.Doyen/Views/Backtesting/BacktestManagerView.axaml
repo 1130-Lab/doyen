@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:CrossExchange.Doyen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="700"
+             x:Class="CrossExchange.Doyen.Views.BacktestManagerView"
+             x:DataType="vm:BacktestManagerViewModel">
+    <DockPanel>
+        <ContentControl DockPanel.Dock="Left" Content="{Binding BacktestListViewModel}" />
+        <Grid ColumnDefinitions="*,*">
+            <ContentControl Grid.Column="0" Content="{Binding SelectedBacktestConfigurationViewModel}" />
+            <ContentControl Grid.Column="1" Content="{Binding SelectedBacktestStatusViewModel}" />
+        </Grid>
+    </DockPanel>
+</UserControl>
+
